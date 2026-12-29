@@ -121,6 +121,9 @@ export const MODULE_ICON: Record<string, IonGlyph> = {
   hr_leave_types: 'calendar-outline',
   hr_leave_balances: 'calendar-outline',
   hr_payroll_runs: 'wallet-outline',
+  my_kpis: 'trophy-outline',
+  my_kpi_tasks: 'checkbox-outline',
+  team_kpis: 'podium-outline',
 };
 
 export function moduleIconForSurfaceId(id: string): IonGlyph {
@@ -232,6 +235,9 @@ export function colorFamilyForSurfaceId(id: string): ModuleColorFamily {
     hr_leave_types: 'teal',
     hr_leave_balances: 'green',
     hr_payroll_runs: 'purple',
+    my_kpis: 'amber',
+    my_kpi_tasks: 'teal',
+    team_kpis: 'purple',
   };
   return map[id] ?? 'navy';
 }
@@ -257,4 +263,5 @@ export const CATEGORY_LABELS: Record<string, string> = {
   trading: 'Trading',
   pos: 'Point of sale',
   field_ops: 'Field operations',
+  performance: 'Performance & KPI',
 };

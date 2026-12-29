@@ -154,6 +154,8 @@ export type MobileSummary = {
   pending_approvals: number | null;
   my_requisitions_open: number | null;
   pending_leave_requests: number | null;
+  open_kpi_tasks?: number | null;
+  pending_kpi_progress?: number | null;
   latest_payslip_net: number | null;
   latest_payslip_period_end: string | null;
   open_support_tickets: number | null;
@@ -3957,6 +3959,7 @@ export type PosPortalSummary = {
   open_shifts?: PosOpenShiftSummary[];
   payment_methods?: Record<string, string>;
   vat_rate_percent?: number;
+  prices_include_vat?: boolean;
   currency?: string;
   require_open_shift?: boolean;
   fiscal_enabled?: boolean;
@@ -5826,4 +5829,303 @@ export function getHrPayrollRunDetail(token: string, id: string) {
     method: 'GET',
     headers: { Authorization: `Bearer ${token}` },
   });
+}
+
+export type KpiCycleSummary = {
+  id: string;
+  name: string;
+  start_date: string | null;
+  end_date: string | null;
+  status: string;
+};
+
+export type KpiSummary = {
+  id: string;
+  title: string;
+  status: string;
+  target: number | null;
+  actual: number | null;
+  weight: number | null;
+  achievement_pct: number | null;
+  score: number | null;
+  unit: string | null;
+  direction: string;
+  source_type: string;
+  period_start: string | null;
+  period_end: string | null;
+  acknowledged_at: string | null;
+  locked_at: string | null;
+  cycle: KpiCycleSummary | null;
+  employee_name?: string;
+  employee_code?: string;
+};
+
+export type KpiTaskItem = {
+  id: string;
+  kpi_id: string;
+  title: string;
+  description?: string | null;
+  status: string;
+  due_at: string;
+  seconds_to_due: number;
+  grace_until: string | null;
+  completed_at: string | null;
+  locked_at: string | null;
+  kpi_title?: string;
+  cycle_name?: string;
+};
+
+export type KpiProgressItem = {
+  id: string;
+  kpi_id: string;
+  task_id: string | null;
+  value: number;
+  note: string | null;
+  approval_status: string;
+  credit_factor: number | null;
+  lat: number | null;
+  lng: number | null;
+  submitted_by: string;
+  submitter_name: string;
+  approved_at: string | null;
+  created_at: string | null;
+  attachments: Array<{ name: string; url: string }>;
+  employee_name?: string;
+  employee_code?: string;
+  kpi_title?: string;
+};
+
+export type KpiDetail = KpiSummary & {
+  tasks: KpiTaskItem[];
+  progress_logs: KpiProgressItem[];
+};
+
+export type KpiScorecard = {
+  cycle: KpiCycleSummary | null;
+  weighted_score: number | null;
+  kpi_count: number;
+};
+
+export type KpiLeaderboardRow = {
+  employee_id: string;
+  employee_name: string;
+  employee_code: string;
+  weighted_score: number;
+  kpi_count: number;
+};
+
+export function getPerformanceMyKpis(token: string, cycleId?: string) {
+  const q = cycleId ? `?cycle_id=${encodeURIComponent(cycleId)}` : '';
+  return request<{ items: KpiSummary[] }>(`/performance/my-kpis${q}`, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function getPerformanceMyTasks(token: string) {
+  return request<{ items: KpiTaskItem[] }>('/performance/my-tasks', {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function getPerformanceKpiDetail(token: string, kpiId: string) {
+  return request<KpiDetail>(`/performance/kpis/${encodeURIComponent(kpiId)}`, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function getPerformanceScorecard(token: string, cycleId?: string) {
+  const q = cycleId ? `?cycle_id=${encodeURIComponent(cycleId)}` : '';
+  return request<KpiScorecard>(`/performance/scorecard${q}`, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function getPerformanceTeamKpis(token: string, cycleId?: string) {
+  const q = cycleId ? `?cycle_id=${encodeURIComponent(cycleId)}` : '';
+  return request<{ items: KpiSummary[] }>(`/performance/team-kpis${q}`, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function getPerformancePendingProgress(token: string, page = 1, perPage = 20) {
+  return request<{ items: KpiProgressItem[]; pagination: PaginationMeta }>(
+    `/performance/pending-progress?page=${page}&per_page=${perPage}`,
+    { method: 'GET', headers: { Authorization: `Bearer ${token}` } }
+  );
+}
+
+export function getPerformanceLeaderboard(token: string, cycleId?: string) {
+  const q = cycleId ? `?cycle_id=${encodeURIComponent(cycleId)}` : '';
+  return request<{ cycle: KpiCycleSummary | null; items: KpiLeaderboardRow[] }>(
+    `/performance/leaderboard${q}`,
+    { method: 'GET', headers: { Authorization: `Bearer ${token}` } }
+  );
+}
+
+export function acknowledgePerformanceKpi(token: string, kpiId: string) {
+  return request<{ kpi_id: string; acknowledged_at: string | null }>(
+    `/performance/kpis/${encodeURIComponent(kpiId)}/acknowledge`,
+    { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({}) }
+  );
+}
+
+export function completePerformanceTask(token: string, taskId: string) {
+  return request<{ task: KpiTaskItem }>(`/performance/tasks/${encodeURIComponent(taskId)}/complete`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({}),
+  });
+}
+
+export function submitPerformanceKpiProgress(
+  token: string,
+  kpiId: string,
+  payload: { value: number; note?: string; lat?: number; lng?: number; task_id?: string }
+) {
+  return request<{ progress: KpiProgressItem }>(`/performance/kpis/${encodeURIComponent(kpiId)}/progress`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function approvePerformanceProgress(token: string, progressId: string) {
+  return request<{ progress: KpiProgressItem }>(
+    `/performance/progress/${encodeURIComponent(progressId)}/approve`,
+    { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({}) }
+  );
+}
+
+export function getDemandContext(token: string) {
+  return request<{
+    enabled: boolean;
+    sites: Array<{ id: string; label: string }>;
+    stores: Array<{ id: string; site_id: string; label: string }>;
+    plans?: Array<{ id: string; label: string; store_id: string }>;
+  }>('/demand/context', { headers: { Authorization: `Bearer ${token}` } });
+}
+
+export function getDemandPlans(token: string) {
+  return request<{ items: Array<{ id: string; ref: string; status: string; site?: string }> }>('/demand/plans', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function postDemandPlan(token: string, body: Record<string, unknown>) {
+  return request<{ id: string; ref: string }>('/demand/plans', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+export function getDemandPlan(token: string, id: string) {
+  return request<{
+    ref: string;
+    status: string;
+    items: Array<{ id: number; label: string }>;
+    summary: Array<{ item: string; planned_qty: number }>;
+  }>(`/demand/plans/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${token}` } });
+}
+
+export function postDemandPlanLine(token: string, id: string, body: Record<string, unknown>) {
+  return request<{ id: string }>(`/demand/plans/${encodeURIComponent(id)}/lines`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+export function submitDemandPlan(token: string, id: string) {
+  return request<{ id: string }>(`/demand/plans/${encodeURIComponent(id)}/submit`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({}),
+  });
+}
+
+export function getDemandItemRequests(token: string) {
+  return request<{ items: Array<{ id: string; ref: string; status: string; site?: string }> }>('/demand/item-requests', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function postDemandItemRequest(token: string, body: Record<string, unknown>) {
+  return request<{ id: string; ref: string }>('/demand/item-requests', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+export function getDemandItemRequest(token: string, id: string) {
+  return request<{
+    ref: string;
+    status: string;
+    items: Array<{ id: number; label: string }>;
+    lines: Array<{ item?: string; qty: number }>;
+  }>(`/demand/item-requests/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${token}` } });
+}
+
+export function postDemandItemRequestLine(token: string, id: string, body: Record<string, unknown>) {
+  return request<{ id: string }>(`/demand/item-requests/${encodeURIComponent(id)}/lines`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+export function submitDemandItemRequest(token: string, id: string) {
+  return request<{ id: string }>(`/demand/item-requests/${encodeURIComponent(id)}/submit`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({}),
+  });
+}
+
+export function getDemandBuyerInbox(token: string) {
+  return request<{ requests: Array<{ id: string; ref: string; status: string; site?: string }> }>('/demand/buyer/inbox', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function getDemandSupplierRequests(token: string) {
+  return request<{ items: Array<{ id: string; ref: string; status: string; supplier?: string }> }>('/demand/supplier-requests', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function getDemandSupplierRequest(token: string, id: string) {
+  return request<{
+    ref: string;
+    status: string;
+    lines: Array<{ item?: string; qty: number }>;
+  }>(`/demand/supplier-requests/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${token}` } });
+}
+
+export function getOpenDemandSupplierRequests(token: string, siteId?: string, storeId?: string, supplierId?: string) {
+  const qs = new URLSearchParams();
+  if (siteId) qs.set('site_id', siteId);
+  if (storeId) qs.set('store_id', storeId);
+  if (supplierId) qs.set('supplier_id', supplierId);
+  return request<{ enabled: boolean; items: Array<{ id: number; request_no: string; supplier_id: number; supplier_name: string }> }>(
+    `/demand/open-supplier-requests?${qs.toString()}`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+}
+
+export function rejectPerformanceProgress(token: string, progressId: string, reason?: string) {
+  return request<{ progress: KpiProgressItem }>(
+    `/performance/progress/${encodeURIComponent(progressId)}/reject`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ reason: reason ?? null }),
+    }
+  );
 }

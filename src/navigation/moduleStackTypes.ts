@@ -136,11 +136,17 @@ export type ModulesStackParamList = {
   FuelFillForm: undefined;
   FuelFillList: undefined;
   FuelFillDetail: { fillId: string };
+  MyKpis: undefined;
+  MyKpiTasks: undefined;
+  KpiDetail: { kpiId: string };
+  TeamKpis: undefined;
   AssetAssignmentList: undefined;
   AssetAssignmentIssue: undefined;
   AssetAssignmentDetail: { assignmentId: string };
   RequisitionHeader: undefined;
   RequisitionWorkspace: { requisitionId: string; initialTab?: 'overview' | 'lines' };
+  DemandDocumentCreate: { kind: 'plan' | 'request' };
+  DemandDocumentWorkspace: { kind: 'plan' | 'request' | 'buyer' | 'supplier'; id: string };
   PettyCashRequestForm: { requestType?: 'imprest' | 'expense_claim' } | undefined;
   PaymentVoucherForm: undefined;
   CustomerPaymentRecord: {

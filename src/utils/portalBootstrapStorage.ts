@@ -1,6 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 import type { MobilePortalBootstrap } from '../types/app';
-import { isPortalSnapshotFresh } from './portalSnapshotStorage';
+import { isPortalSnapshotFresh } from './portalStorageFreshness';
 
 const PREFIX = 'erp_portal_bootstrap_v2:';
 

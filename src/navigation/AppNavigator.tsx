@@ -32,11 +32,17 @@ import { ShiftHandoverFormScreen } from '../screens/fieldOps/ShiftHandoverFormSc
 import { FuelFillFormScreen } from '../screens/fieldOps/FuelFillFormScreen';
 import { FuelFillListScreen } from '../screens/fieldOps/FuelFillListScreen';
 import { FuelFillDetailScreen } from '../screens/fieldOps/FuelFillDetailScreen';
+import { KpiDetailScreen } from '../screens/hrKpi/KpiDetailScreen';
+import { MyKpisScreen } from '../screens/hrKpi/MyKpisScreen';
+import { MyTasksScreen } from '../screens/hrKpi/MyTasksScreen';
+import { TeamKpisScreen } from '../screens/hrKpi/TeamKpisScreen';
 import { AssetAssignmentListScreen } from '../screens/fieldOps/AssetAssignmentListScreen';
 import { AssetAssignmentIssueScreen } from '../screens/fieldOps/AssetAssignmentIssueScreen';
 import { AssetAssignmentDetailScreen } from '../screens/fieldOps/AssetAssignmentDetailScreen';
 import { RequisitionHeaderScreen } from '../screens/RequisitionHeaderScreen';
 import { RequisitionWorkspaceScreen } from '../screens/RequisitionWorkspaceScreen';
+import { DemandDocumentCreateScreen } from '../screens/DemandDocumentCreateScreen';
+import { DemandDocumentWorkspaceScreen } from '../screens/DemandDocumentWorkspaceScreen';
 import { PettyCashRequestFormScreen } from '../screens/PettyCashRequestFormScreen';
 import { PaymentVoucherFormScreen } from '../screens/PaymentVoucherFormScreen';
 import { CustomerPaymentRecordScreen } from '../screens/CustomerPaymentRecordScreen';
@@ -92,11 +98,17 @@ function ModulesNavigator() {
       <ModulesStack.Screen name="FuelFillForm" component={FuelFillFormScreen} />
       <ModulesStack.Screen name="FuelFillList" component={FuelFillListScreen} />
       <ModulesStack.Screen name="FuelFillDetail" component={FuelFillDetailScreen} />
+      <ModulesStack.Screen name="MyKpis" component={MyKpisScreen} />
+      <ModulesStack.Screen name="MyKpiTasks" component={MyTasksScreen} />
+      <ModulesStack.Screen name="KpiDetail" component={KpiDetailScreen} />
+      <ModulesStack.Screen name="TeamKpis" component={TeamKpisScreen} />
       <ModulesStack.Screen name="AssetAssignmentList" component={AssetAssignmentListScreen} />
       <ModulesStack.Screen name="AssetAssignmentIssue" component={AssetAssignmentIssueScreen} />
       <ModulesStack.Screen name="AssetAssignmentDetail" component={AssetAssignmentDetailScreen} />
       <ModulesStack.Screen name="RequisitionHeader" component={RequisitionHeaderScreen} />
       <ModulesStack.Screen name="RequisitionWorkspace" component={RequisitionWorkspaceScreen} />
+      <ModulesStack.Screen name="DemandDocumentCreate" component={DemandDocumentCreateScreen} />
+      <ModulesStack.Screen name="DemandDocumentWorkspace" component={DemandDocumentWorkspaceScreen} />
       <ModulesStack.Screen name="PettyCashRequestForm" component={PettyCashRequestFormScreen} />
       <ModulesStack.Screen name="PaymentVoucherForm" component={PaymentVoucherFormScreen} />
       <ModulesStack.Screen name="CustomerPaymentRecord" component={CustomerPaymentRecordScreen} />

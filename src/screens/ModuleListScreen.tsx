@@ -55,6 +55,7 @@ import {
   PRICE_CATALOG_ROUTE,
 } from '../utils/partsMgmtPortal';
 import { OperationalReportsPanel } from './OperationalReportsPanel';
+import { DemandModulePanel } from './DemandModulePanel';
 import { ReportWebExportPanel } from '../components/reports/ReportWebExportPanel';
 import { reportWebPdfPath } from '../utils/reportWebPdfUrls';
 import type { ModulesStackParamList, RecordDetailParams } from '../navigation/moduleStackTypes';
@@ -132,6 +133,10 @@ function hasListFirstUi(moduleRoute: string, portal: ReturnType<typeof useStaffP
   return (
     isLogisticsModule(moduleRoute) ||
     moduleRoute === 'Requisitions' ||
+    moduleRoute === 'Demand plans' ||
+    moduleRoute === 'Item requests' ||
+    moduleRoute === 'Buyer inbox' ||
+    moduleRoute === 'Supplier requests' ||
     moduleRoute === 'Purchase orders' ||
     moduleRoute === 'Purchase RFQs' ||
     moduleRoute === 'Supplier quotations' ||
@@ -183,6 +188,9 @@ function hasListFirstUi(moduleRoute: string, portal: ReturnType<typeof useStaffP
     moduleRoute === 'Site Incidents' ||
     moduleRoute === 'Kit Assignments' ||
     moduleRoute === 'Fuel Consumption' ||
+    moduleRoute === 'My KPIs' ||
+    moduleRoute === 'My KPI tasks' ||
+    moduleRoute === 'Team KPIs' ||
     moduleRoute === 'Team leave approvals' ||
     moduleRoute === 'HR leave approvals'
   );
@@ -681,6 +689,15 @@ export function ModuleListScreen() {
       if (moduleRoute === 'Fuel Consumption' && moduleAccessGate === 'allowed') {
         navigation.replace('FuelFillList', undefined);
       }
+      if (moduleRoute === 'My KPIs' && moduleAccessGate === 'allowed') {
+        navigation.replace('MyKpis', undefined);
+      }
+      if (moduleRoute === 'My KPI tasks' && moduleAccessGate === 'allowed') {
+        navigation.replace('MyKpiTasks', undefined);
+      }
+      if (moduleRoute === 'Team KPIs' && moduleAccessGate === 'allowed') {
+        navigation.replace('TeamKpis', undefined);
+      }
     }, [moduleRoute, moduleAccessGate, navigation, setPortalActiveTab, setPortalSelectedModule]),
   );
 
@@ -903,6 +920,10 @@ export function ModuleListScreen() {
         </View>
       </View>
     );
+  }
+
+  if (moduleRoute === 'Demand plans' || moduleRoute === 'Item requests' || moduleRoute === 'Buyer inbox' || moduleRoute === 'Supplier requests') {
+    return <DemandModulePanel moduleRoute={moduleRoute} />;
   }
 
   return (

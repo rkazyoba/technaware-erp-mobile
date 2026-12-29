@@ -108,6 +108,8 @@ export function HomeScreen() {
   const supportOpen = mobileSummary?.open_support_tickets ?? null;
   const dnOpen = mobileSummary?.delivery_notes_open ?? null;
   const leaveP = mobileSummary?.pending_leave_requests ?? null;
+  const openKpiTasks = mobileSummary?.open_kpi_tasks ?? null;
+  const pendingKpiProgress = mobileSummary?.pending_kpi_progress ?? null;
   const payslipNet = mobileSummary?.latest_payslip_net;
 
   const financeVisible = mobileSummary?.revenue_by_month != null;
@@ -145,6 +147,12 @@ export function HomeScreen() {
     }
     if (isPortalModuleRouteAccessible(portal, 'Leave balances')) {
       tiles.push({ key: 'leave_balances', label: 'Leave balances', kind: 'module_list', moduleRoute: 'Leave balances' });
+    }
+    if (isPortalModuleRouteAccessible(portal, 'My KPIs')) {
+      tiles.push({ key: 'my_kpis', label: 'My KPIs', kind: 'module_list', moduleRoute: 'My KPIs' });
+    }
+    if (isPortalModuleRouteAccessible(portal, 'Team KPIs')) {
+      tiles.push({ key: 'team_kpis', label: 'Team KPIs', kind: 'module_list', moduleRoute: 'Team KPIs' });
     }
     tiles.push({ key: 'payslips', label: 'My payslips', kind: 'payslip_tab' });
     return tiles;
@@ -320,7 +328,8 @@ export function HomeScreen() {
             <Text style={{ ...outfit('medium', 10), color: colors.textMuted, letterSpacing: 0.6 }}>WORK IN PROGRESS</Text>
             <Text style={{ ...outfit('medium', 20), color: colors.textPrimary, marginTop: 6 }}>{fmtCount(mobileSummary?.my_requisitions_open)}</Text>
             <Text style={{ ...outfit('regular', 11), color: colors.textSecondary, marginTop: 6 }}>
-              Open requisitions · leave in progress: {fmtCount(leaveP)}
+              Open requisitions · leave: {fmtCount(leaveP)} · KPI tasks: {fmtCount(openKpiTasks)}
+              {pendingKpiProgress != null ? ` · KPI approvals: ${fmtCount(pendingKpiProgress)}` : ''}
             </Text>
           </View>
         </View>

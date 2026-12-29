@@ -23,6 +23,9 @@ export const APPROVAL_KIND_META: Record<string, ApprovalKindMeta> = {
   supplier_invoice: { icon: 'receipt-outline', colorFamily: 'slate' },
   store_issue: { icon: 'log-out-outline', colorFamily: 'navy' },
   store_receipt: { icon: 'log-in-outline', colorFamily: 'navy' },
+  leave_request: { icon: 'calendar-outline', colorFamily: 'green' },
+  leave_request_hr: { icon: 'calendar-outline', colorFamily: 'purple' },
+  kpi_progress: { icon: 'trophy-outline', colorFamily: 'amber' },
 };
 
 export function approvalKindMeta(kind: string): ApprovalKindMeta {

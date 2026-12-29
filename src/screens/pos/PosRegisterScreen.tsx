@@ -41,6 +41,7 @@ export function PosRegisterScreen() {
   const [payments, setPayments] = useState<PosSalePaymentInput[]>([{ payment_method: 'cash', amount: 0 }]);
   const [paymentMethods, setPaymentMethods] = useState<Record<string, string>>({});
   const [vatRate, setVatRate] = useState(18);
+  const [pricesIncludeVat, setPricesIncludeVat] = useState(true);
   const [requireShift, setRequireShift] = useState(false);
   const [hasShift, setHasShift] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -77,6 +78,7 @@ export function PosRegisterScreen() {
           if (cancelled) return;
           setPaymentMethods(res.data.payment_methods ?? {});
           setVatRate(res.data.vat_rate_percent ?? 18);
+          setPricesIncludeVat(res.data.prices_include_vat !== false);
           setRequireShift(Boolean(res.data.require_open_shift));
           const shift = openShiftForTerminal(res.data.open_shifts, route.params.terminalId);
           setHasShift(Boolean(shift));
@@ -156,6 +158,21 @@ export function PosRegisterScreen() {
   }, [token, isOffline, onPortalNotify]);
 
   const totals = useMemo(() => {
+    let gross = 0;
+    cart.forEach((line) => {
+      gross += Math.max(0, line.quantity * line.unit_price - (line.line_discount ?? 0));
+    });
+    gross = Math.round(gross * 100) / 100;
+
+    if (pricesIncludeVat) {
+      if (vatRate <= 0) {
+        return { subtotal: gross, tax: 0, grand: gross };
+      }
+      const net = Math.round((gross / (1 + vatRate / 100)) * 100) / 100;
+      const tax = Math.round((gross - net) * 100) / 100;
+      return { subtotal: net, tax, grand: gross };
+    }
+
     let subtotal = 0;
     let tax = 0;
     cart.forEach((line) => {
@@ -163,8 +180,10 @@ export function PosRegisterScreen() {
       subtotal += net;
       tax += net * (vatRate / 100);
     });
-    return { subtotal, tax, grand: subtotal + tax };
-  }, [cart, vatRate]);
+    subtotal = Math.round(subtotal * 100) / 100;
+    tax = Math.round(tax * 100) / 100;
+    return { subtotal, tax, grand: Math.round((subtotal + tax) * 100) / 100 };
+  }, [cart, vatRate, pricesIncludeVat]);
 
   const paidTotal = useMemo(
     () => payments.reduce((sum, p) => sum + Number(p.amount || 0), 0),
@@ -208,7 +227,6 @@ export function PosRegisterScreen() {
       return;
     }
     setCart((prev) => [
-      ...prev,
       {
         key: `${Date.now()}-${prev.length}`,
         description: item.name,
@@ -218,6 +236,7 @@ export function PosRegisterScreen() {
         product_id: item.product_id,
         part_in_store_id: item.part_in_store_id ?? undefined,
       },
+      ...prev,
     ]);
     setCatalogQuery('');
     setBarcodeQuery('');
@@ -302,7 +321,6 @@ export function PosRegisterScreen() {
       return;
     }
     setCart((prev) => [
-      ...prev,
       {
         key: `${Date.now()}-${prev.length}`,
         description: desc,
@@ -310,6 +328,7 @@ export function PosRegisterScreen() {
         unit_price: price,
         line_discount: lineDiscount,
       },
+      ...prev,
     ]);
     setDescription('');
     setUnitPrice('');
@@ -559,8 +578,10 @@ export function PosRegisterScreen() {
         </Pressable>
 
         <View style={{ marginTop: 16, padding: 12, backgroundColor: colors.surface, borderRadius: 12 }}>
-          <Text style={{ ...outfit('regular', 13) }}>Subtotal: {totals.subtotal.toFixed(2)}</Text>
-          <Text style={{ ...outfit('regular', 13) }}>VAT ({vatRate}%): {totals.tax.toFixed(2)}</Text>
+          <Text style={{ ...outfit('regular', 13) }}>Subtotal (ex VAT): {totals.subtotal.toFixed(2)}</Text>
+          <Text style={{ ...outfit('regular', 13) }}>
+            VAT {vatRate}%{pricesIncludeVat ? ' (included)' : ''}: {totals.tax.toFixed(2)}
+          </Text>
           <Text style={{ ...outfit('semibold', 16), marginTop: 6 }}>Total: {totals.grand.toFixed(2)}</Text>
         </View>
 

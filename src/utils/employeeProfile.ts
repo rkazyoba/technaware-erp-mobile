@@ -27,6 +27,8 @@ export const HR_ESS_MODULE_ROUTES = new Set([
   'Leave Requests',
   'Leave balances',
   'Attendance',
+  'My KPIs',
+  'My KPI tasks',
 ]);
 
 export function moduleRequiresEmployeeProfile(moduleRoute: string): boolean {

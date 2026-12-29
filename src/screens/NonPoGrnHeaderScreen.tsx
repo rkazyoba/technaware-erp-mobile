@@ -6,7 +6,7 @@ import { Text } from '../components/AppTypography';
 import { isoDateFromLocalDate } from '../components/DatePickerField';
 import { FormSection, ReadonlyField, SearchableSelectField, type SearchableSelectOption } from '../components/SearchableSelectField';
 import { TopBar, TopBarIconButton } from '../components/TopBar';
-import { getStockReportStores, getSuppliers, postNonPoReceiptHeader, type StockReportStoreItem, type SupplierListItem } from '../api';
+import { getOpenDemandSupplierRequests, getStockReportStores, getSuppliers, postNonPoReceiptHeader, type StockReportStoreItem, type SupplierListItem } from '../api';
 import { colors } from '../constants/colors';
 import { outfit } from '../constants/typography';
 import { useStaffPortal } from '../context/StaffPortalContext';
@@ -40,6 +40,10 @@ export function NonPoGrnHeaderScreen() {
   const [description, setDescription] = useState('');
   const [deliveryNote, setDeliveryNote] = useState('');
   const [receivedDate] = useState(isoToday());
+  const [demandReceivingEnabled, setDemandReceivingEnabled] = useState(false);
+  const [demandRequests, setDemandRequests] = useState<Array<{ id: number; request_no: string; supplier_id: number; supplier_name: string }>>([]);
+  const [demandRequestId, setDemandRequestId] = useState('');
+  const [demandRequestLabel, setDemandRequestLabel] = useState('');
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -63,6 +67,14 @@ export function NonPoGrnHeaderScreen() {
         const [storesRes, supRes] = await Promise.all([getStockReportStores(token), getSuppliers(token, 1, 100)]);
         setStores(storesRes.data.items ?? []);
         setSuppliers(supRes.data.items ?? []);
+        try {
+          const demandRes = await getOpenDemandSupplierRequests(token);
+          setDemandReceivingEnabled(Boolean(demandRes.data.enabled));
+          setDemandRequests(demandRes.data.items ?? []);
+        } catch {
+          setDemandReceivingEnabled(false);
+          setDemandRequests([]);
+        }
       } catch (e) {
         setError(e instanceof Error ? e.message : 'Could not load form data.');
       } finally {
@@ -137,6 +149,7 @@ export function NonPoGrnHeaderScreen() {
         description: description.trim(),
         delivery_note: deliveryNote.trim(),
         received_date: receivedDate,
+        demand_supplier_request_id: demandRequestId ? Number(demandRequestId) : undefined,
       });
       navigation.replace('NonPoReceiptWorkspace', {
         receiptId: res.data.id,
@@ -198,6 +211,32 @@ export function NonPoGrnHeaderScreen() {
 
           <FormSection title="Receipt details">
             <ReadonlyField label="Received date" value={formatDisplayDate(receivedDate)} hint="Recorded as today's date." />
+            {demandReceivingEnabled ? (
+              <SearchableSelectField
+                label="Demand supplier request"
+                hint="Optional. Leave empty for an open Non-PO receipt."
+                placeholder="Open receipt"
+                valueLabel={demandRequestLabel}
+                options={[
+                  { id: '', label: 'Open receipt' },
+                  ...demandRequests.map((r) => ({
+                    id: String(r.id),
+                    label: `${r.request_no} · ${r.supplier_name}`,
+                  })),
+                ]}
+                onSelect={(opt) => {
+                  setDemandRequestId(opt.id);
+                  setDemandRequestLabel(opt.id ? opt.label : '');
+                  const hit = demandRequests.find((r) => String(r.id) === opt.id);
+                  if (hit) {
+                    setSupplierId(String(hit.supplier_id));
+                    setSupplierLabel(hit.supplier_name);
+                  }
+                }}
+                modalTitle="Supplier request"
+                searchPlaceholder="Search supplier request"
+              />
+            ) : null}
             <SearchableSelectField
               label="Supplier"
               placeholder="Search supplier"
