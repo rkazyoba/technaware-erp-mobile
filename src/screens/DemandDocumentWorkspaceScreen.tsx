@@ -108,7 +108,7 @@ export function DemandDocumentWorkspaceScreen() {
               keyboardType="decimal-pad"
               placeholder="Quantity"
               placeholderTextColor={colors.textMuted}
-              style={{ backgroundColor: '#fff', borderRadius: 12, padding: 12, marginVertical: 8 }}
+              style={{ backgroundColor: colors.surface, borderRadius: 12, padding: 12, marginVertical: 8, borderWidth: 1, borderColor: colors.borderSubtle }}
             />
             <Pressable onPress={() => void addLine()}>
               <Text style={{ color: colors.accentTeal }}>Add line</Text>
@@ -116,7 +116,7 @@ export function DemandDocumentWorkspaceScreen() {
           </View>
         ) : null}
         {lines.map((line, idx) => (
-          <View key={idx} style={{ backgroundColor: '#fff', padding: 12, borderRadius: 12, marginBottom: 8 }}>
+          <View key={idx} style={{ backgroundColor: colors.surface, padding: 12, borderRadius: 12, marginBottom: 8, borderWidth: 1, borderColor: colors.borderSubtle }}>
             <Text>{line.item}</Text>
             <Text>{line.qty}</Text>
           </View>

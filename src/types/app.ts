@@ -83,4 +83,4 @@ export type RefreshProfileOptions = {
   silent?: boolean;
 };
 
-export type AppTab = 'dashboard' | 'modules' | 'payslip' | 'reports';
+export type AppTab = 'dashboard' | 'modules' | 'payslip' | 'emails' | 'reports';

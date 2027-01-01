@@ -8,7 +8,7 @@ import type { IonGlyph } from '../constants/modulePresentation';
 import { useStaffPortal } from '../context/StaffPortalContext';
 import { canCrud, canCrudOrLegacy, LOGISTICS_LEGACY } from '../utils/crudPermissions';
 import { isPortalModuleRouteAccessible } from '../utils/portalModuleAccess';
-import { staffPortalHasPermission } from '../utils/staffPortalPermissions';
+import { portalKitchenMovementsEnabled, staffPortalHasPermission } from '../utils/staffPortalPermissions';
 import { webErpPaths, webErpUrl } from '../utils/webErpUrls';
 
 type QuickCreateSheetProps = {
@@ -46,6 +46,7 @@ export function QuickCreateSheet({ visible, onClose }: QuickCreateSheetProps) {
   const storeMovementSurface = isPortalModuleRouteAccessible(portal, 'Store movements');
   const canNativeStoreMovement =
     storeMovementSurface &&
+    portalKitchenMovementsEnabled(portal) &&
     (staffPortalHasPermission(portal, 'erp.user.kitchen_to_store') ||
       staffPortalHasPermission(portal, 'erp.user.store_to_kitchen'));
 
@@ -193,7 +194,7 @@ export function QuickCreateSheet({ visible, onClose }: QuickCreateSheetProps) {
           ) : (
             rows.map((row) => (
               <Pressable key={row.key} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }} onPress={row.onPress}>
-                <Ionicons name={row.icon} size={20} color={colors.primaryNavy} style={{ marginRight: 10 }} />
+                <Ionicons name={row.icon} size={20} color={colors.emphasis} style={{ marginRight: 10 }} />
                 <Text style={{ fontSize: 14, fontWeight: '500', color: colors.textPrimary }}>{row.label}</Text>
               </Pressable>
             ))

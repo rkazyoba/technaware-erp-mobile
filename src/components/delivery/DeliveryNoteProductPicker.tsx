@@ -216,7 +216,7 @@ export function DeliveryNoteProductPicker({ visible, token, saving, onClose, onS
                           marginRight: 12,
                         }}
                       >
-                        <Ionicons name="cube-outline" size={20} color={colors.primaryNavy} />
+                        <Ionicons name="cube-outline" size={20} color={colors.emphasis} />
                       </View>
                       <View style={{ flex: 1 }}>
                         <Text style={{ ...outfit('medium', 14), color: colors.textPrimary }}>{item.code}</Text>

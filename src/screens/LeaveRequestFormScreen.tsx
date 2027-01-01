@@ -125,11 +125,11 @@ export function LeaveRequestFormScreen() {
   if (moduleGate === 'denied') {
     return (
       <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-        <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
-          <Pressable onPress={() => navigation.goBack()} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="arrow-back" size={18} color="#fff" />
+        <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
+          <Pressable onPress={() => navigation.goBack()} style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
           </Pressable>
-          <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }}>Leave request</Text>
+          <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }}>Leave request</Text>
         </View>
         <View style={{ padding: 20 }}>
           <Text style={{ ...outfit('medium', 16), color: colors.textPrimary }}>No access</Text>
@@ -141,11 +141,11 @@ export function LeaveRequestFormScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-      <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable onPress={() => navigation.goBack()} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="arrow-back" size={18} color="#fff" />
+      <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
+        <Pressable onPress={() => navigation.goBack()} style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }}>New leave request</Text>
+        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }}>New leave request</Text>
       </View>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         {essBlocked ? (

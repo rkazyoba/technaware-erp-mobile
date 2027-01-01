@@ -105,11 +105,11 @@ export function PickTicketOverviewPanel({
           }}
         >
           <View style={{ alignItems: 'center', flex: 1 }}>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy }}>{lineCount}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis }}>{lineCount}</Text>
             <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 2 }}>Lines</Text>
           </View>
           <View style={{ alignItems: 'center', flex: 1 }}>
-            <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>{storeDisplay}</Text>
+            <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>{storeDisplay}</Text>
             <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 2 }}>Store</Text>
           </View>
         </View>

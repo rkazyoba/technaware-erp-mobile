@@ -28,7 +28,13 @@ export function Toast({ visible, message, type }: ToastProps) {
           type === 'info' ? styles.toastInfo : null,
         ]}
       >
-        <Text style={styles.toastText}>{message}</Text>
+        <Text
+          style={
+            type === 'success' ? styles.toastTextSuccess : type === 'error' ? styles.toastTextError : styles.toastTextInfo
+          }
+        >
+          {message}
+        </Text>
       </View>
     </View>
   );

@@ -73,7 +73,7 @@ export function StaffFinanceLinesPanel({
       <View style={cardStyle}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <Text style={{ ...outfit('medium', 16), color: colors.textPrimary }}>Amount lines</Text>
-          <Text style={{ ...outfit('semibold', 15), color: colors.primaryNavy }}>
+          <Text style={{ ...outfit('semibold', 15), color: colors.emphasis }}>
             {fmtAmount(total, currency)}
           </Text>
         </View>
@@ -109,7 +109,7 @@ export function StaffFinanceLinesPanel({
                   <Text style={{ ...outfit('medium', 14), color: colors.textPrimary, lineHeight: 20 }}>
                     {line.line_description}
                   </Text>
-                  <Text style={{ ...outfit('semibold', 15), color: colors.primaryNavy, marginTop: 8 }}>
+                  <Text style={{ ...outfit('semibold', 15), color: colors.emphasis, marginTop: 8 }}>
                     {fmtAmount(line.amount, line.currency || currency)}
                   </Text>
                 </View>

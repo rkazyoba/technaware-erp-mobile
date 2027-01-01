@@ -7,6 +7,7 @@ import { colors } from '../constants/colors';
 import { outfit } from '../constants/typography';
 import { useStaffPortal } from '../context/StaffPortalContext';
 import type { OperationalReportMobileModule } from '../utils/operationalReportPortal';
+import { portalKitchenMovementsEnabled } from '../utils/staffPortalPermissions';
 
 function StatPill({ label, value }: { label: string; value: string }) {
   return (
@@ -32,7 +33,8 @@ type Props = {
 };
 
 export function OperationalReportsPanel({ moduleRoute }: Props) {
-  const { token } = useStaffPortal();
+  const { token, portal } = useStaffPortal();
+  const kitchenEnabled = portalKitchenMovementsEnabled(portal);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +56,7 @@ export function OperationalReportsPanel({ moduleRoute }: Props) {
         setRefreshing(false);
       }
     },
-    [token],
+    [token, portal?.tenant_id],
   );
 
   useEffect(() => {
@@ -91,7 +93,7 @@ export function OperationalReportsPanel({ moduleRoute }: Props) {
       contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load('pull')} tintColor={colors.accentTeal} />}
     >
-      {moduleRoute === 'Store consumption' && data?.store_consumption ? (
+      {moduleRoute === 'Store consumption' && kitchenEnabled && data?.store_consumption ? (
         <>
           <Text style={{ ...outfit('medium', 15), color: colors.textPrimary }}>Store → kitchen consumption</Text>
           <Text style={{ ...outfit('regular', 12), color: colors.textSecondary, marginTop: 4, marginBottom: 14 }}>
@@ -112,14 +114,14 @@ export function OperationalReportsPanel({ moduleRoute }: Props) {
             <Text style={{ ...outfit('medium', 12), color: colors.textMuted, marginBottom: 12 }}>Monthly quantity issued</Text>
             <SimpleBarChart
               points={consumptionChart}
-              barColor={colors.primaryNavy}
-              legend={[{ label: 'Quantity issued (store → kitchen)', color: colors.primaryNavy }]}
+              barColor={colors.brand}
+              legend={[{ label: 'Quantity issued (store → kitchen)', color: colors.emphasis }]}
             />
           </View>
         </>
       ) : null}
 
-      {moduleRoute === 'Movement trends' && data?.movements ? (
+      {moduleRoute === 'Movement trends' && kitchenEnabled && data?.movements ? (
         <>
           <Text style={{ ...outfit('medium', 15), color: colors.textPrimary }}>Store movement volume</Text>
           <Text style={{ ...outfit('regular', 12), color: colors.textSecondary, marginTop: 4, marginBottom: 14 }}>

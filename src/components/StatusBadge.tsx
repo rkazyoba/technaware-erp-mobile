@@ -24,12 +24,12 @@ export function StatusBadge({ label, style }: StatusBadgeProps) {
     backgroundColor: v.bg,
     borderRadius: 20,
     paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingVertical: 3,
     alignSelf: 'flex-start',
   };
   const text: TextStyle = {
-    fontSize: 9,
-    fontWeight: '500',
+    fontSize: 11,
+    fontWeight: '600',
     color: v.fg,
   };
   return (

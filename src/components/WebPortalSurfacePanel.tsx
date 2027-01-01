@@ -25,7 +25,7 @@ export function WebPortalSurfacePanel({ title, description, webPath }: Props) {
         }}
       >
         <Text style={{ ...outfit('medium', 11), color: colors.textMuted, letterSpacing: 0.9 }}>WEB ERP</Text>
-        <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 8 }}>{title}</Text>
+        <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 8 }}>{title}</Text>
         {description?.trim() ? (
           <Text style={{ ...outfit('regular', 14), color: colors.textSecondary, marginTop: 8 }}>{description.trim()}</Text>
         ) : null}

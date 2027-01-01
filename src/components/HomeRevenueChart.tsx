@@ -28,7 +28,7 @@ export function HomeRevenueChart({ months }: Props) {
                   width: '72%',
                   maxWidth: 32,
                   height: barH,
-                  backgroundColor: colors.accentTeal,
+                  backgroundColor: colors.brand,
                   borderRadius: 6,
                   opacity: m.amount <= 0 ? 0.35 : 1,
                 }}

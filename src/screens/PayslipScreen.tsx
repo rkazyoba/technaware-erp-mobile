@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, View } from '
 import { Text } from '../components/AppTypography';
 import { EmployeeProfileRequiredCard } from '../components/EmployeeProfileRequiredCard';
 import { PortalHeaderActions } from '../components/PortalHeaderActions';
-import { TopBar } from '../components/TopBar';
+import { TopBar, TopBarIconButton } from '../components/TopBar';
 import { colors } from '../constants/colors';
 import { outfit } from '../constants/typography';
 import { useStaffPortal } from '../context/StaffPortalContext';
@@ -41,20 +41,21 @@ export function PayslipScreen() {
   );
 
   const openPayslip = (id: string, periodHint: string) => {
-    navigation.navigate('Modules', {
-      screen: 'RecordDetail',
-      params: {
-        moduleRoute: 'Payslip',
-        detailKind: 'payslip',
-        recordId: id,
-        titleHint: periodHint,
-      },
+    navigation.navigate('RecordDetail', {
+      moduleRoute: 'Payslip',
+      detailKind: 'payslip',
+      recordId: id,
+      titleHint: periodHint,
     });
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-      <TopBar title="Payslip" right={<PortalHeaderActions />} />
+      <TopBar
+        title="Payslip"
+        left={<TopBarIconButton name="arrow-back" onPress={() => navigation.goBack()} />}
+        right={<PortalHeaderActions />}
+      />
       <ScrollView
         contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void onPullRefresh()} tintColor={colors.accentTeal} />}
@@ -109,7 +110,7 @@ export function PayslipScreen() {
                 >
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <Text style={{ ...outfit('medium', 13), color: colors.textPrimary, flex: 1, marginRight: 8 }}>{periodLabel}</Text>
-                    <Text style={{ ...outfit('medium', 13), color: colors.primaryNavy }}>{fmtMoney(p.net_pay)}</Text>
+                    <Text style={{ ...outfit('medium', 13), color: colors.emphasis }}>{fmtMoney(p.net_pay)}</Text>
                   </View>
                   <Text style={{ ...outfit('regular', 11), color: colors.textSecondary, marginTop: 6 }}>
                     Gross {fmtMoney(p.gross_salary)} · Deductions {fmtMoney(p.total_deductions)}

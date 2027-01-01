@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { loadMobileSummaryCache, saveMobileSummaryCache } from '../utils/mobileSummaryStorage';
 import {
   approvalsSnapshotKey,
@@ -7,12 +8,14 @@ import {
   loadPortalSnapshot,
   logisticsSnapshotKey,
   persistPortalSnapshot,
+  setPortalSnapshotTenantId,
 } from '../utils/portalSnapshotStorage';
 import { OFFLINE_REFRESH_MESSAGE } from '../utils/writeGate';
 import {
   staffPortalHasPermission,
   visibleStoreMovementKindsForPortal,
 } from '../utils/staffPortalPermissions';
+import { isPortalModuleRouteAccessible } from '../utils/portalModuleAccess';
 import {
   API_BASE_URL,
   approveItem,
@@ -89,6 +92,7 @@ import {
   getLogisticsDocList,
   getMobileSummary,
   getNotifications,
+  getStaffMailFolders,
   getMobileOperatorDetail,
   getMobileOperators,
   getPartCatalog,
@@ -428,6 +432,8 @@ export function useStaffPortalModel({
     }
     return portal.surfaces.some((s) => s.id === 'notifications' && s.visible && s.route);
   }, [portal]);
+
+  const emailsAccessible = useMemo(() => isPortalModuleRouteAccessible(portal, 'Emails'), [portal]);
 
   const canViewMobileRequisitions = useMemo(() => {
     if (!portal?.permissions?.length) {
@@ -829,6 +835,9 @@ export function useStaffPortalModel({
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [leaveDetail, setLeaveDetail] = useState<LeaveRequestDetail | null>(null);
   const [notificationUnreadCount, setNotificationUnreadCount] = useState(0);
+  const [mailUnreadCount, setMailUnreadCount] = useState(0);
+  const mailUnreadRef = useRef(0);
+  const mailUnreadReadyRef = useRef(false);
 
   const [partItems, setPartItems] = useState<PartCatalogItem[]>([]);
   const [partPage, setPartPage] = useState(1);
@@ -951,6 +960,9 @@ export function useStaffPortalModel({
     });
 
   const portalUserId = String(user?.id ?? '');
+  const portalTenantId = portal?.tenant_id ?? 0;
+  setPortalSnapshotTenantId(portalTenantId);
+  const prevPortalTenantRef = useRef(0);
 
   const applyApprovalsSnapshot = useCallback((snapshot: ApprovalsListSnapshot, networkAt: number) => {
     setApprovalItems(snapshot.items);
@@ -1080,6 +1092,47 @@ export function useStaffPortalModel({
       setModuleLoading(false);
     }
   };
+
+  const refreshNotificationBadge = useCallback(async () => {
+    if (!token) {
+      return;
+    }
+    try {
+      const res = await getNotifications(token, 1, 1);
+      setNotificationUnreadCount(res.data.unread_count);
+    } catch {
+      /* keep the last known badge */
+    }
+  }, [token]);
+
+  const loadMailUnread = useCallback(
+    async (opts?: { announce?: boolean }) => {
+      if (!token || isOffline || !emailsAccessible) {
+        if (!emailsAccessible) {
+          mailUnreadRef.current = 0;
+          mailUnreadReadyRef.current = false;
+          setMailUnreadCount(0);
+        }
+        return;
+      }
+      try {
+        const res = await getStaffMailFolders(token, null);
+        const next = res.data.mailboxes.reduce((sum, box) => sum + (box.unread || 0), 0);
+        const previous = mailUnreadRef.current;
+        mailUnreadRef.current = next;
+        setMailUnreadCount(next);
+        if (opts?.announce && mailUnreadReadyRef.current && next > previous) {
+          const added = next - previous;
+          onPortalNotify?.(added === 1 ? 'New email arrived.' : `${added} new emails arrived.`, 'info');
+          void refreshNotificationBadge();
+        }
+        mailUnreadReadyRef.current = true;
+      } catch {
+        /* keep the last known unread count */
+      }
+    },
+    [emailsAccessible, isOffline, onPortalNotify, refreshNotificationBadge, token],
+  );
 
   const loadNotifications = async (page = 1) => {
     setModuleLoading(true);
@@ -2960,7 +3013,7 @@ export function useStaffPortalModel({
 
   const fetchLogisticsDocuments = async (page: number, basePath: string, q: string) => {
     const seq = ++logisticsListFetchSeqRef.current;
-    const snapshotKey = logisticsSnapshotKey(basePath, page === 1 ? q : logisticsQueryCommitted);
+    const snapshotKey = logisticsSnapshotKey(basePath, page === 1 ? q : logisticsQueryCommitted, portalTenantId);
     let hasLocal = page === 1 && logisticsItems.length > 0;
     if (page === 1 && !hasLocal && portalUserId !== '') {
       const envelope = await loadPortalSnapshot<LogisticsListSnapshot>(portalUserId, snapshotKey);
@@ -3004,6 +3057,13 @@ export function useStaffPortalModel({
         return;
       }
       if (page === 1 && (hasLocal || logisticsItems.length > 0)) {
+        const message = error instanceof Error ? error.message : '';
+        if (/disabled for your organization|do not have permission|cannot view/i.test(message)) {
+          setLogisticsItems([]);
+          setLogisticsTotal(0);
+          setModuleError(message);
+          return;
+        }
         setModuleError(null);
         return;
       }
@@ -3098,6 +3158,7 @@ export function useStaffPortalModel({
           }
           setMobileSummary(res.data);
           mobileSummaryForLogicRef.current = res.data;
+          setNotificationUnreadCount(res.data.unread_notifications);
           const networkAt = Date.now();
           lastMobileSummaryNetworkAtRef.current = networkAt;
           setMobileSummaryUpdatedAt(formatNow());
@@ -3145,6 +3206,9 @@ export function useStaffPortalModel({
       setMobileSummaryError(null);
       setMobileSummaryUpdatedAt(null);
       setSummaryLoading(false);
+      setMailUnreadCount(0);
+      mailUnreadRef.current = 0;
+      mailUnreadReadyRef.current = false;
       return;
     }
 
@@ -3187,6 +3251,28 @@ export function useStaffPortalModel({
       cancelled = true;
     };
   }, [token, user?.id, loadMobileSummary]);
+
+  useEffect(() => {
+    if (!token) {
+      return;
+    }
+    void loadMailUnread();
+    void refreshNotificationBadge();
+    const timer = setInterval(() => {
+      void loadMailUnread({ announce: true });
+      void refreshNotificationBadge();
+    }, 60000);
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        void loadMailUnread({ announce: true });
+        void refreshNotificationBadge();
+      }
+    });
+    return () => {
+      clearInterval(timer);
+      sub.remove();
+    };
+  }, [token, loadMailUnread, refreshNotificationBadge]);
 
   const loadLeaveRequestDetail = useCallback(async (id: string) => {
     setModuleLoading(true);
@@ -3389,6 +3475,8 @@ export function useStaffPortalModel({
       let movementKind = storeMovementKind;
       if (route === 'Store movements') {
         if (!visibleStoreMovementKinds.length) {
+          setLogisticsItems([]);
+          setLogisticsTotal(0);
           setModuleLoading(false);
           return Promise.resolve();
         }
@@ -3620,6 +3708,34 @@ export function useStaffPortalModel({
   const loadModuleListForRoute = useCallback((route: string, page = 1, q?: string) => {
     return loadModuleListForRouteRef.current(route, page, q);
   }, []);
+
+  useEffect(() => {
+    if (portalTenantId <= 0) {
+      return;
+    }
+    if (prevPortalTenantRef.current === 0) {
+      prevPortalTenantRef.current = portalTenantId;
+      return;
+    }
+    if (prevPortalTenantRef.current === portalTenantId) {
+      return;
+    }
+    prevPortalTenantRef.current = portalTenantId;
+    logisticsListFetchSeqRef.current += 1;
+    logisticsDetailFetchSeqRef.current += 1;
+    setLogisticsItems([]);
+    setLogisticsDetail(null);
+    setLogisticsPage(1);
+    setLogisticsHasMore(false);
+    setLogisticsTotal(0);
+    setLogisticsSearchInput('');
+    setLogisticsQueryCommitted('');
+    setLogisticsUpdatedAt(null);
+    setModuleError(null);
+    if (activeTab === 'modules' && selectedModule) {
+      void loadModuleListForRouteRef.current(selectedModule, 1, '');
+    }
+  }, [portalTenantId, activeTab, selectedModule]);
 
   const openNotificationTarget = async (item: NotificationItem) => {
     if (!item.read) {
@@ -4075,6 +4191,7 @@ export function useStaffPortalModel({
     loadMobileSummary,
     loadMobileOperatorDetail,
     loadMobileOperators,
+    loadMailUnread,
     loadNotifications,
     loadPayslipDetail,
     loadPayslips,
@@ -4117,6 +4234,7 @@ export function useStaffPortalModel({
     navChips,
     notificationHasMore,
     notificationPage,
+    mailUnreadCount,
     notificationUnreadCount,
     notifications,
     notificationsShortcutVisible,

@@ -65,6 +65,11 @@ export function StaffPortalProvider({
       setActiveTab('payslip');
       return;
     }
+    if (resolved === 'Emails') {
+      setSelectedModule('Emails');
+      setActiveTab('emails');
+      return;
+    }
     setSelectedModule(resolved);
     setActiveTab('modules');
   }, []);

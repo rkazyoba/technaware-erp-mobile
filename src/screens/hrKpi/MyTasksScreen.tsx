@@ -99,11 +99,11 @@ export function MyTasksScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.pageBg }} edges={['top', 'left', 'right']}>
-      <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle, gap: 8 }}>
         <Pressable onPress={() => navigation.goBack()} hitSlop={8}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ color: '#fff', fontFamily: outfit.semiBold, fontSize: 17, flex: 1 }}>My KPI tasks</Text>
+        <Text style={{ color: colors.textPrimary, fontFamily: outfit.semiBold, fontSize: 17, flex: 1 }}>My KPI tasks</Text>
       </View>
       {loading ? (
         <ActivityIndicator style={{ marginTop: 24 }} color={colors.accentTeal} />
@@ -121,11 +121,11 @@ export function MyTasksScreen() {
           renderItem={({ item }) => (
             <View
               style={{
-                backgroundColor: '#fff',
+                backgroundColor: colors.surface,
                 borderRadius: 10,
                 padding: 14,
                 borderWidth: 1,
-                borderColor: '#e8ecf0',
+                borderColor: colors.borderSubtle,
               }}
             >
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8, marginBottom: 6 }}>

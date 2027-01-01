@@ -65,11 +65,11 @@ export function ModuleWorkspaceScreen() {
   if (workspaceAccessGate === 'denied') {
     return (
       <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-        <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
-          <Pressable onPress={() => navigation.goBack()} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="arrow-back" size={18} color="#fff" />
+        <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
+          <Pressable onPress={() => navigation.goBack()} style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
           </Pressable>
-          <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }} numberOfLines={1}>
+          <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }} numberOfLines={1}>
             {routeModule}
           </Text>
         </View>
@@ -91,11 +91,11 @@ export function ModuleWorkspaceScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-      <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable onPress={() => navigation.goBack()} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="arrow-back" size={18} color="#fff" />
+      <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
+        <Pressable onPress={() => navigation.goBack()} style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }} numberOfLines={1}>
+        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }} numberOfLines={1}>
           {selectedModule}
         </Text>
       </View>
@@ -108,7 +108,7 @@ export function ModuleWorkspaceScreen() {
                 onPress={() => navigation.navigate('ModuleList', { moduleRoute: routeModule })}
                 style={{ paddingVertical: 14, borderRadius: 12, borderWidth: 0.5, borderColor: colors.primaryNavy, alignItems: 'center' }}
               >
-                <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>Open compact module screen</Text>
+                <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>Open compact module screen</Text>
               </Pressable>
             </View>
           </>

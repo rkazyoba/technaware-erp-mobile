@@ -112,13 +112,13 @@ export function TeamKpisScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.pageBg }} edges={['top', 'left', 'right']}>
-      <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle, gap: 8 }}>
         <Pressable onPress={() => navigation.goBack()} hitSlop={8}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ color: '#fff', fontFamily: outfit.semiBold, fontSize: 17, flex: 1 }}>Team KPIs</Text>
+        <Text style={{ color: colors.textPrimary, fontFamily: outfit.semiBold, fontSize: 17, flex: 1 }}>Team KPIs</Text>
       </View>
-      <View style={{ flexDirection: 'row', backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#e8ecf0' }}>
+      <View style={{ flexDirection: 'row', backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
         {tabs.map((t) => (
           <Pressable
             key={t.key}
@@ -154,7 +154,7 @@ export function TeamKpisScreen() {
           renderItem={({ item }) => (
             <Pressable
               onPress={() => navigation.navigate('KpiDetail', { kpiId: item.id })}
-              style={{ backgroundColor: '#fff', borderRadius: 10, padding: 14, borderWidth: 1, borderColor: '#e8ecf0' }}
+              style={{ backgroundColor: colors.surface, borderRadius: 10, padding: 14, borderWidth: 1, borderColor: colors.borderSubtle }}
             >
               <Text style={{ fontFamily: outfit.semiBold }}>{item.title}</Text>
               <Text style={{ color: colors.textSecondary }}>
@@ -171,7 +171,7 @@ export function TeamKpisScreen() {
           contentContainerStyle={{ padding: 12, gap: 10 }}
           ListEmptyComponent={<Text style={{ padding: 8 }}>No pending progress.</Text>}
           renderItem={({ item }) => (
-            <View style={{ backgroundColor: '#fff', borderRadius: 10, padding: 14, borderWidth: 1, borderColor: '#e8ecf0', gap: 8 }}>
+            <View style={{ backgroundColor: colors.surface, borderRadius: 10, padding: 14, borderWidth: 1, borderColor: colors.borderSubtle, gap: 8 }}>
               <Text style={{ fontFamily: outfit.semiBold }}>{item.kpi_title || 'KPI progress'}</Text>
               <Text>
                 {item.employee_name} · value {item.value}
@@ -209,11 +209,11 @@ export function TeamKpisScreen() {
                 flexDirection: 'row',
                 alignItems: 'center',
                 gap: 12,
-                backgroundColor: '#fff',
+                backgroundColor: colors.surface,
                 padding: 12,
                 borderRadius: 10,
                 borderWidth: 1,
-                borderColor: '#e8ecf0',
+                borderColor: colors.borderSubtle,
               }}
             >
               <Text style={{ fontFamily: outfit.semiBold, width: 28 }}>{index + 1}</Text>

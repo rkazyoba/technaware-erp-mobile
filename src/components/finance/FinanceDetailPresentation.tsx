@@ -258,8 +258,8 @@ export function FinanceTotalsCard({
           backgroundColor: 'rgba(13, 27, 62, 0.06)',
         }}
       >
-        <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>{totalLabel}</Text>
-        <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>{totalValue}</Text>
+        <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>{totalLabel}</Text>
+        <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>{totalValue}</Text>
       </View>
     </View>
   );
@@ -308,7 +308,7 @@ export function FinanceLineCard({ line, index }: { line: FinanceLineItem; index:
         ) : (
           <View />
         )}
-        <Text style={{ ...outfit('medium', 13), color: colors.primaryNavy }}>
+        <Text style={{ ...outfit('medium', 13), color: colors.emphasis }}>
           {fmtFinanceMoney(line.amount_excl_vat ?? line.line_total ?? line.gross_excl_vat)}
         </Text>
       </View>

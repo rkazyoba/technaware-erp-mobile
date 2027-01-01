@@ -1,13 +1,46 @@
-/** Shared palette for username/password login and PIN screens. */
+import { colors } from './colors';
+
+/** Shared palette for username/password login and PIN screens, matching the web auth layout. */
 export const authTheme = {
-  bg: '#031336',
-  surface: '#0b204d',
-  surfaceBorder: '#17356f',
-  fieldBg: '#132e63',
-  fieldBorder: '#244584',
-  textMuted: '#9ab0db',
-  textLabel: '#6e86b5',
-  accent: '#00c8ff',
-  link: '#8fd9ff',
-  footer: '#6f88b8',
+  get bg() {
+    return colors.pageBg;
+  },
+  get brandBg() {
+    return colors.primaryNavy;
+  },
+  get surface() {
+    return colors.surface;
+  },
+  get surfaceBorder() {
+    return colors.borderSubtle;
+  },
+  get fieldBg() {
+    return colors.surface;
+  },
+  get fieldBorder() {
+    return colors.fieldBorder;
+  },
+  get text() {
+    return colors.textPrimary;
+  },
+  get textMuted() {
+    return colors.textSecondary;
+  },
+  get textLabel() {
+    return colors.textPrimary;
+  },
+  get accent() {
+    return colors.brand;
+  },
+  get accentOn() {
+    return colors.brandOn;
+  },
+  get link() {
+    return colors.brandLink;
+  },
+  get footer() {
+    return colors.textSecondary;
+  },
+  brandText: '#FFFFFF',
+  brandMuted: '#B6C3D6',
 } as const;

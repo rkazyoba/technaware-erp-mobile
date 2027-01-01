@@ -8,13 +8,14 @@ import { API_BASE_URL } from '../api';
 import { ApprovalModuleScorePanel } from '../components/ApprovalModuleScorePanel';
 import { StatusBadge } from '../components/StatusBadge';
 import type { ApprovalModuleScore } from '../api';
-import { colors } from '../constants/colors';
+import { colors, radii } from '../constants/colors';
 import { outfit } from '../constants/typography';
 import { useStaffPortal } from '../context/StaffPortalContext';
 import { isPortalModuleRouteAccessible } from '../utils/portalModuleAccess';
+import { navigateToEmailsTab } from '../navigation/navigateToEmailsTab';
 import { navigateToPayslipTab } from '../navigation/navigateToPayslipTab';
 import { PortalHeaderActions } from '../components/PortalHeaderActions';
-import { staffPortalHasPermission } from '../utils/staffPortalPermissions';
+import { portalKitchenMovementsEnabled, staffPortalHasPermission } from '../utils/staffPortalPermissions';
 
 function greetingPrefix(): string {
   const h = new Date().getHours();
@@ -137,10 +138,14 @@ export function HomeScreen() {
     > = [];
     if (
       isPortalModuleRouteAccessible(portal, 'Store movements') &&
+      portalKitchenMovementsEnabled(portal) &&
       (staffPortalHasPermission(portal, 'erp.user.kitchen_to_store') ||
         staffPortalHasPermission(portal, 'erp.user.store_to_kitchen'))
     ) {
       tiles.push({ key: 'store_movement', label: 'New store movement', kind: 'store_movement' });
+    }
+    if (isPortalModuleRouteAccessible(portal, 'Emails')) {
+      tiles.push({ key: 'emails', label: 'Emails', kind: 'module_list', moduleRoute: 'Emails' });
     }
     if (isPortalModuleRouteAccessible(portal, 'Leave Requests')) {
       tiles.push({ key: 'leave', label: 'New leave request', kind: 'leave_form' });
@@ -167,32 +172,46 @@ export function HomeScreen() {
 
   const revenueTrendLine = (() => {
     if (!financeVisible || revenueTrend == null) {
-      return { text: 'Trend vs last month not available', color: 'rgba(255,255,255,0.55)' };
+      return { text: 'Trend vs last month not available', color: colors.textMuted };
     }
     if (revenueTrend > 0) {
-      return { text: `Vs last month: +${revenueTrend}%`, color: colors.accentTeal };
+      return { text: `Vs last month: +${revenueTrend}%`, color: colors.trendUp };
     }
     if (revenueTrend < 0) {
       return { text: `Vs last month: ${revenueTrend}%`, color: colors.trendDown };
     }
-    return { text: 'Same as last month', color: 'rgba(255,255,255,0.75)' };
+    return { text: 'Same as last month', color: colors.textSecondary };
   })();
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
       <View
         style={{
-          backgroundColor: colors.primaryNavy,
+          backgroundColor: colors.surface,
           paddingHorizontal: 16,
-          paddingVertical: 14,
+          paddingVertical: 12,
           flexDirection: 'row',
           alignItems: 'center',
+          borderBottomWidth: 1,
+          borderBottomColor: colors.borderSubtle,
         }}
       >
-        <View style={{ flex: 1, minWidth: 0, minHeight: 52, justifyContent: 'center' }}>
+        <View
+          style={{
+            flex: 1,
+            minWidth: 0,
+            minHeight: 52,
+            justifyContent: 'center',
+            backgroundColor: colors.primaryNavy,
+            borderRadius: radii.field,
+            paddingHorizontal: 12,
+            paddingVertical: 8,
+            marginRight: 10,
+          }}
+        >
           <Image
             source={{ uri: logoUri }}
-            style={{ width: '100%', height: 52, maxWidth: 220, alignSelf: 'flex-start' }}
+            style={{ width: '100%', height: 40, maxWidth: 200, alignSelf: 'flex-start' }}
             resizeMode="contain"
             accessibilityLabel="Technaware logo"
           />
@@ -202,39 +221,59 @@ export function HomeScreen() {
 
       <ScrollView
         contentContainerStyle={{ paddingBottom: 120 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void onPullRefresh()} tintColor={colors.accentTeal} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void onPullRefresh()} tintColor={colors.brand} />}
       >
-        <View style={{ backgroundColor: colors.greetingBar, paddingHorizontal: 16, paddingVertical: 16 }}>
-          <Text style={{ ...outfit('regular', 13), color: 'rgba(255,255,255,0.75)' }}>{greetingPrefix()}</Text>
-          <Text style={{ ...outfit('medium', 22), color: '#fff', marginTop: 4 }}>{user?.name || user?.username}</Text>
-          <Text style={{ ...outfit('regular', 12), color: 'rgba(255,255,255,0.55)', marginTop: 6 }}>{roleLine}</Text>
+        <View style={{ paddingHorizontal: 16, paddingTop: 18, paddingBottom: 8 }}>
+          <Text style={{ ...outfit('regular', 13), color: colors.textSecondary }}>{greetingPrefix()}</Text>
+          <Text style={{ ...outfit('bold', 24), color: colors.textPrimary, marginTop: 4 }}>{user?.name || user?.username}</Text>
+          <Text style={{ ...outfit('regular', 13), color: colors.textSecondary, marginTop: 6 }}>{roleLine}</Text>
           {mobileSummaryUpdatedAt || approvalsUpdatedAt ? (
-            <Text style={{ ...outfit('regular', 11), color: 'rgba(255,255,255,0.45)', marginTop: 10 }}>
+            <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 10 }}>
               {isOffline ? 'Offline · showing saved data' : 'Last sync'}
               {mobileSummaryUpdatedAt ? ` · dashboard ${mobileSummaryUpdatedAt}` : ''}
               {approvalsUpdatedAt ? ` · approvals ${approvalsUpdatedAt}` : ''}
             </Text>
           ) : isOffline ? (
-            <Text style={{ ...outfit('regular', 11), color: 'rgba(255,255,255,0.45)', marginTop: 10 }}>
+            <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 10 }}>
               Offline · connect to refresh dashboard
             </Text>
           ) : null}
         </View>
 
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', padding: 16, gap: 8 }}>
-          <View style={{ width: '48%', backgroundColor: colors.primaryNavy, borderRadius: 14, padding: 12, flexGrow: 1 }}>
-            <Text style={{ ...outfit('medium', 10), color: 'rgba(255,255,255,0.75)', letterSpacing: 0.6 }}>REVENUE (TZS)</Text>
-            <Text style={{ ...outfit('medium', 20), color: '#fff', marginTop: 6 }}>
+          <View
+            style={{
+              width: '48%',
+              backgroundColor: colors.surface,
+              borderRadius: radii.card,
+              padding: 14,
+              flexGrow: 1,
+              borderWidth: 1,
+              borderColor: colors.borderSubtle,
+              borderLeftWidth: 4,
+              borderLeftColor: colors.brand,
+            }}
+          >
+            <Text style={{ ...outfit('semibold', 10), color: colors.textMuted, letterSpacing: 0.6 }}>REVENUE (TZS)</Text>
+            <Text style={{ ...outfit('bold', 20), color: colors.textPrimary, marginTop: 6 }}>
               {financeVisible && revenueThis != null ? fmtMoney(revenueThis) : '—'}
             </Text>
-            <Text style={{ ...outfit('regular', 9), color: revenueTrendLine.color, marginTop: 6 }}>{revenueTrendLine.text}</Text>
+            <Text
+              style={{
+                ...outfit('regular', 11),
+                color: revenueTrendLine.color,
+                marginTop: 6,
+              }}
+            >
+              {revenueTrendLine.text}
+            </Text>
             {financeVisible ? (
-              <Text style={{ ...outfit('regular', 10), color: 'rgba(255,255,255,0.55)', marginTop: 6 }}>
+              <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 6 }}>
                 This month · invoice totals
               </Text>
             ) : null}
             {payslipNet != null ? (
-              <Text style={{ ...outfit('regular', 10), color: 'rgba(255,255,255,0.65)', marginTop: 8 }}>
+              <Text style={{ ...outfit('regular', 11), color: colors.textSecondary, marginTop: 8 }}>
                 Last payslip net: TZS {payslipNet.toLocaleString('en-TZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 {mobileSummary?.latest_payslip_period_end ? ` · ${mobileSummary.latest_payslip_period_end}` : ''}
               </Text>
@@ -246,9 +285,9 @@ export function HomeScreen() {
             style={{
               width: '48%',
               backgroundColor: colors.surface,
-              borderRadius: 14,
-              padding: 12,
-              borderWidth: 0.5,
+              borderRadius: radii.card,
+              padding: 14,
+              borderWidth: 1,
               borderColor: colors.borderSubtle,
               flexGrow: 1,
               opacity: approvalsAccessible ? 1 : 0.85,
@@ -268,9 +307,9 @@ export function HomeScreen() {
               style={{
                 width: '48%',
                 backgroundColor: colors.surface,
-                borderRadius: 14,
-                padding: 12,
-                borderWidth: 0.5,
+                borderRadius: radii.card,
+                padding: 14,
+                borderWidth: 1,
                 borderColor: colors.borderSubtle,
                 flexGrow: 1,
               }}
@@ -285,9 +324,9 @@ export function HomeScreen() {
               style={{
                 width: '48%',
                 backgroundColor: colors.surface,
-                borderRadius: 14,
-                padding: 12,
-                borderWidth: 0.5,
+                borderRadius: radii.card,
+                padding: 14,
+                borderWidth: 1,
                 borderColor: colors.borderSubtle,
                 flexGrow: 1,
               }}
@@ -301,9 +340,9 @@ export function HomeScreen() {
             style={{
               width: '48%',
               backgroundColor: colors.surface,
-              borderRadius: 14,
-              padding: 12,
-              borderWidth: 0.5,
+              borderRadius: radii.card,
+              padding: 14,
+              borderWidth: 1,
               borderColor: colors.borderSubtle,
               flexGrow: 1,
             }}
@@ -318,9 +357,9 @@ export function HomeScreen() {
             style={{
               width: '48%',
               backgroundColor: colors.surface,
-              borderRadius: 14,
-              padding: 12,
-              borderWidth: 0.5,
+              borderRadius: radii.card,
+              padding: 14,
+              borderWidth: 1,
               borderColor: colors.borderSubtle,
               flexGrow: 1,
             }}
@@ -353,9 +392,9 @@ export function HomeScreen() {
                 marginHorizontal: 16,
                 marginBottom: 8,
                 backgroundColor: colors.surface,
-                borderRadius: 14,
+                borderRadius: radii.card,
                 padding: 14,
-                borderWidth: 0.5,
+                borderWidth: 1,
                 borderColor: colors.borderSubtle,
               }}
             >
@@ -390,9 +429,9 @@ export function HomeScreen() {
                   marginHorizontal: 16,
                   marginBottom: 8,
                   backgroundColor: colors.surface,
-                  borderRadius: 14,
-                  padding: 12,
-                  borderWidth: 0.5,
+                  borderRadius: radii.card,
+                  padding: 14,
+                  borderWidth: 1,
                   borderColor: colors.borderSubtle,
                   opacity: pressed ? 0.88 : 1,
                 })}
@@ -449,6 +488,12 @@ export function HomeScreen() {
                   return;
                 }
                 if (row.kind === 'module_list') {
+                  if (row.moduleRoute === 'Emails') {
+                    setPortalActiveTab('emails');
+                    setPortalSelectedModule('Emails');
+                    navigateToEmailsTab(navigation);
+                    return;
+                  }
                   setPortalActiveTab('modules');
                   setPortalSelectedModule(row.moduleRoute);
                   navigation.navigate('Modules', { screen: 'ModuleList', params: { moduleRoute: row.moduleRoute } });
@@ -457,15 +502,15 @@ export function HomeScreen() {
               style={{
                 width: '48%',
                 backgroundColor: colors.surface,
-                borderRadius: 14,
-                padding: 12,
-                borderWidth: 0.5,
+                borderRadius: radii.card,
+                padding: 14,
+                borderWidth: 1,
                 borderColor: colors.borderSubtle,
                 flexDirection: 'row',
                 alignItems: 'center',
               }}
             >
-              <Ionicons name="flash-outline" size={16} color={colors.primaryNavy} style={{ marginRight: 8 }} />
+              <Ionicons name="flash-outline" size={16} color={colors.emphasis} style={{ marginRight: 8 }} />
               <Text style={{ ...outfit('medium', 12), color: colors.textPrimary, flex: 1 }}>{row.label}</Text>
             </Pressable>
           ))}
@@ -520,9 +565,9 @@ export function HomeScreen() {
               marginHorizontal: 16,
               marginBottom: 8,
               backgroundColor: colors.surface,
-              borderRadius: 14,
-              padding: 12,
-              borderWidth: 0.5,
+              borderRadius: radii.card,
+              padding: 14,
+              borderWidth: 1,
               borderColor: colors.borderSubtle,
             }}
           >

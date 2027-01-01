@@ -15,7 +15,7 @@ import { Text, TextInput } from '../components/AppTypography';
 import { colors } from '../constants/colors';
 import { ApprovalModuleScorePanel } from '../components/ApprovalModuleScorePanel';
 import { StatusBadge } from '../components/StatusBadge';
-import { TopBar } from '../components/TopBar';
+import { TopBar, TopBarIconButton } from '../components/TopBar';
 import type { ApprovalModuleScore } from '../api';
 import { outfit } from '../constants/typography';
 import { useStaffPortal } from '../context/StaffPortalContext';
@@ -154,9 +154,7 @@ export function ApprovalsScreen() {
         <TopBar
           title="Approvals"
           left={
-            <Pressable onPress={() => navigation.goBack()} style={{ padding: 6, marginLeft: -6 }}>
-              <Ionicons name="arrow-back" size={22} color="#fff" />
-            </Pressable>
+            <TopBarIconButton name="arrow-back" onPress={() => navigation.goBack()} />
           }
         />
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 24 }}>
@@ -173,9 +171,7 @@ export function ApprovalsScreen() {
         <TopBar
           title="Approvals"
           left={
-            <Pressable onPress={() => navigation.goBack()} style={{ padding: 6, marginLeft: -6 }}>
-              <Ionicons name="arrow-back" size={22} color="#fff" />
-            </Pressable>
+            <TopBarIconButton name="arrow-back" onPress={() => navigation.goBack()} />
           }
         />
         <View style={{ padding: 20 }}>
@@ -199,9 +195,7 @@ export function ApprovalsScreen() {
       <TopBar
         title="Approvals"
         left={
-          <Pressable onPress={() => navigation.goBack()} style={{ padding: 6, marginLeft: -6 }}>
-            <Ionicons name="arrow-back" size={22} color="#fff" />
-          </Pressable>
+          <TopBarIconButton name="arrow-back" onPress={() => navigation.goBack()} />
         }
       />
       <ScrollView

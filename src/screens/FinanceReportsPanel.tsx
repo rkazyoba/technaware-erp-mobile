@@ -337,11 +337,11 @@ export function FinanceReportsPanel({
         <View style={{ marginTop: 14, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Overdue invoices</Text>
-            <Text style={{ ...outfit('medium', 22), color: colors.primaryNavy, marginTop: 4 }}>{overdue.kpis.count}</Text>
+            <Text style={{ ...outfit('medium', 22), color: colors.emphasis, marginTop: 4 }}>{overdue.kpis.count}</Text>
           </View>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Total overdue</Text>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(overdue.kpis.total_amount)}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(overdue.kpis.total_amount)}</Text>
           </View>
         </View>
         <Text style={{ ...outfit('medium', 13), color: colors.textPrimary, marginTop: 22 }}>By due month (amount)</Text>
@@ -390,11 +390,11 @@ export function FinanceReportsPanel({
         <View style={{ marginTop: 14, flexDirection: 'row', gap: 12 }}>
           <View style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Approved invoices</Text>
-            <Text style={{ ...outfit('medium', 22), color: colors.primaryNavy, marginTop: 4 }}>{daily.totals.count}</Text>
+            <Text style={{ ...outfit('medium', 22), color: colors.emphasis, marginTop: 4 }}>{daily.totals.count}</Text>
           </View>
           <View style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Total invoiced</Text>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(daily.totals.amount)}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(daily.totals.amount)}</Text>
           </View>
         </View>
         <Text style={{ ...outfit('medium', 13), color: colors.textPrimary, marginTop: 22 }}>Invoiced by day</Text>
@@ -410,12 +410,12 @@ export function FinanceReportsPanel({
         <View style={{ marginTop: 14, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Open AR</Text>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(ar.kpis.open_amount)}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(ar.kpis.open_amount)}</Text>
             <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 4 }}>{ar.kpis.open_invoices} invoices</Text>
           </View>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Overdue AR</Text>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(ar.kpis.overdue_amount)}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(ar.kpis.overdue_amount)}</Text>
             <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 4 }}>{ar.kpis.overdue_invoices} invoices</Text>
           </View>
         </View>
@@ -443,7 +443,7 @@ export function FinanceReportsPanel({
         </Text>
         <View style={{ marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
           <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Totals (closing)</Text>
-          <Text style={{ ...outfit('medium', 16), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(tb.totals.closing)}</Text>
+          <Text style={{ ...outfit('medium', 16), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(tb.totals.closing)}</Text>
           <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 6 }}>
             Debit {fmtMoney(tb.totals.period_debit)} · Credit {fmtMoney(tb.totals.period_credit)}
           </Text>
@@ -482,11 +482,11 @@ export function FinanceReportsPanel({
         <View style={{ marginTop: 14, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Company net profit</Text>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(sp.company.totals.net_profit)}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(sp.company.totals.net_profit)}</Text>
           </View>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Company income</Text>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(sp.company.totals.income)}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(sp.company.totals.income)}</Text>
           </View>
         </View>
         {chartPts.length > 0 ? (
@@ -551,11 +551,11 @@ export function FinanceReportsPanel({
         <View style={{ marginTop: 14, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Net profit</Text>
-            <Text style={{ ...outfit('medium', 20), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(pnl.totals.net_profit)}</Text>
+            <Text style={{ ...outfit('medium', 20), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(pnl.totals.net_profit)}</Text>
           </View>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Gross profit</Text>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(pnl.totals.gross_profit)}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(pnl.totals.gross_profit)}</Text>
           </View>
         </View>
         {trendPts.length > 0 ? (
@@ -584,11 +584,11 @@ export function FinanceReportsPanel({
         <View style={{ marginTop: 14, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Assets</Text>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(bs.totals.assets)}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(bs.totals.assets)}</Text>
           </View>
           <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
             <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Liabilities + equity</Text>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(bs.totals.liabilities_equity)}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(bs.totals.liabilities_equity)}</Text>
           </View>
         </View>
         <Text style={{ ...outfit('medium', 13), color: colors.textPrimary, marginTop: 22 }}>Assets</Text>
@@ -624,7 +624,7 @@ export function FinanceReportsPanel({
         </Text>
         <View style={{ marginTop: 14, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
           <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Net change (indirect)</Text>
-          <Text style={{ ...outfit('medium', 22), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(cf.totals.net_change)}</Text>
+          <Text style={{ ...outfit('medium', 22), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(cf.totals.net_change)}</Text>
           <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 8 }}>
             Cash movement {fmtMoney(cf.totals.cash_delta)} · Recon Δ {fmtMoney(cf.totals.recon_difference)}
           </Text>
@@ -665,11 +665,11 @@ export function FinanceReportsPanel({
       <>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 }}>
           <Pressable onPress={() => setWhtYear((y) => y - 1)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: colors.surface }}>
-            <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>−</Text>
+            <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>−</Text>
           </Pressable>
           <Text style={{ ...outfit('medium', 16), color: colors.textPrimary }}>{wht.year}</Text>
           <Pressable onPress={() => setWhtYear((y) => y + 1)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: colors.surface }}>
-            <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>+</Text>
+            <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>+</Text>
           </Pressable>
         </View>
         <Text style={{ ...outfit('medium', 13), color: colors.textPrimary }}>WHT by month</Text>
@@ -731,11 +731,11 @@ export function FinanceReportsPanel({
           <View style={{ marginTop: 14, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
             <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
               <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Annual budget</Text>
-              <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(br.totals.budget)}</Text>
+              <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(br.totals.budget)}</Text>
             </View>
             <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
               <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>YTD actual</Text>
-              <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(br.totals.actual)}</Text>
+              <Text style={{ ...outfit('medium', 18), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(br.totals.actual)}</Text>
             </View>
             <View style={{ flex: 1, minWidth: 140, padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
               <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>Available</Text>

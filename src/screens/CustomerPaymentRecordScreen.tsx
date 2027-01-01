@@ -92,7 +92,7 @@ export function CustomerPaymentRecordScreen() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.pageBg }} contentContainerStyle={{ padding: 16, paddingBottom: 48 }}>
-      <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy }}>Record receipt</Text>
+      <Text style={{ ...outfit('medium', 18), color: colors.emphasis }}>Record receipt</Text>
       <Text style={{ ...outfit('regular', 13), color: colors.textSecondary, marginTop: 4 }}>
         {invoiceRef}
         {dueAmount != null ? ` · Due ${currency ? `${currency} ` : ''}${dueAmount.toLocaleString()}` : ''}

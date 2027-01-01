@@ -491,7 +491,7 @@ export function PosRegisterScreen() {
               borderColor: colors.borderSubtle,
             }}
           >
-            <Text style={{ ...outfit('medium', 13), color: colors.primaryNavy }}>Add by barcode</Text>
+            <Text style={{ ...outfit('medium', 13), color: colors.emphasis }}>Add by barcode</Text>
           </Pressable>
           <Pressable
             onPress={() => setScannerOpen(true)}
@@ -630,7 +630,7 @@ export function PosRegisterScreen() {
             opacity: submitting || isOffline ? 0.6 : 1,
           }}
         >
-          <Text style={{ ...outfit('semibold', 15), color: colors.primaryNavy }}>
+          <Text style={{ ...outfit('semibold', 15), color: colors.emphasis }}>
             {submitting ? 'Saving…' : 'Hold ticket'}
           </Text>
         </Pressable>

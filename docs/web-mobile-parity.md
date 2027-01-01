@@ -161,6 +161,7 @@ The mobile product is **staff / warehouse / field** oriented. **Platform admin**
 | Surface | Web analogue |
 |---------|----------------|
 | Notifications | In-app notifications (web header / notification center) |
+| Emails | Company mailboxes assigned to the user (`/mail/*`): folders, search, reading, attachments, mark read/unread, report spam or phishing. Writing and replying are **web-only** |
 | Approvals | Web approval queues across modules |
 | Support | Support tickets |
 

@@ -1,12 +1,14 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { NavigationContainer } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { ErpTabBar } from '../components/ErpTabBar';
 import { OfflineBanner } from '../components/OfflineBanner';
 import { QuickCreateSheet } from '../components/QuickCreateSheet';
 import { StaffPortalProvider, type PortalToastType } from '../context/StaffPortalContext';
+import { useTheme } from '../context/ThemeContext';
+import { colors } from '../constants/colors';
 import type { ModulesStackParamList } from './moduleStackTypes';
 import { ApprovalsScreen } from '../screens/ApprovalsScreen';
 import { HomeScreen } from '../screens/HomeScreen';
@@ -36,6 +38,8 @@ import { KpiDetailScreen } from '../screens/hrKpi/KpiDetailScreen';
 import { MyKpisScreen } from '../screens/hrKpi/MyKpisScreen';
 import { MyTasksScreen } from '../screens/hrKpi/MyTasksScreen';
 import { TeamKpisScreen } from '../screens/hrKpi/TeamKpisScreen';
+import { MailListScreen } from '../screens/mail/MailListScreen';
+import { MailMessageScreen } from '../screens/mail/MailMessageScreen';
 import { AssetAssignmentListScreen } from '../screens/fieldOps/AssetAssignmentListScreen';
 import { AssetAssignmentIssueScreen } from '../screens/fieldOps/AssetAssignmentIssueScreen';
 import { AssetAssignmentDetailScreen } from '../screens/fieldOps/AssetAssignmentDetailScreen';
@@ -74,6 +78,16 @@ export type { ModulesStackParamList } from './moduleStackTypes';
 
 const Tab = createBottomTabNavigator();
 const ModulesStack = createNativeStackNavigator<ModulesStackParamList>();
+const EmailsStack = createNativeStackNavigator<ModulesStackParamList>();
+
+function EmailsNavigator() {
+  return (
+    <EmailsStack.Navigator screenOptions={{ headerShown: false }}>
+      <EmailsStack.Screen name="MailList" component={MailListScreen} />
+      <EmailsStack.Screen name="MailMessage" component={MailMessageScreen} />
+    </EmailsStack.Navigator>
+  );
+}
 
 function ModulesNavigator() {
   return (
@@ -81,6 +95,7 @@ function ModulesNavigator() {
       <ModulesStack.Screen name="ModulesHome" component={ModulesScreen} />
       <ModulesStack.Screen name="ModuleList" component={ModuleListScreen} />
       <ModulesStack.Screen name="ModuleWorkspace" component={ModuleWorkspaceScreen} />
+      <ModulesStack.Screen name="Payslip" component={PayslipScreen} />
       <ModulesStack.Screen name="Profile" component={ProfileScreen} />
       <ModulesStack.Screen name="About" component={AboutScreen} />
       <ModulesStack.Screen name="RecordDetail" component={RecordDetailScreen} />
@@ -102,6 +117,8 @@ function ModulesNavigator() {
       <ModulesStack.Screen name="MyKpiTasks" component={MyTasksScreen} />
       <ModulesStack.Screen name="KpiDetail" component={KpiDetailScreen} />
       <ModulesStack.Screen name="TeamKpis" component={TeamKpisScreen} />
+      <ModulesStack.Screen name="MailList" component={MailListScreen} />
+      <ModulesStack.Screen name="MailMessage" component={MailMessageScreen} />
       <ModulesStack.Screen name="AssetAssignmentList" component={AssetAssignmentListScreen} />
       <ModulesStack.Screen name="AssetAssignmentIssue" component={AssetAssignmentIssueScreen} />
       <ModulesStack.Screen name="AssetAssignmentDetail" component={AssetAssignmentDetailScreen} />
@@ -152,7 +169,7 @@ function SignedInTabs() {
         >
           <Tab.Screen name="Home" component={HomeScreen} />
           <Tab.Screen name="Modules" component={ModulesNavigator} />
-          <Tab.Screen name="Payslip" component={PayslipScreen} />
+          <Tab.Screen name="Emails" component={EmailsNavigator} />
           <Tab.Screen name="Reports" component={ReportsScreen} />
         </Tab.Navigator>
       </View>
@@ -182,8 +199,22 @@ export function AppNavigator({
   onLogout,
   onPortalNotify,
 }: AppNavigatorProps) {
+  const { isDark } = useTheme();
+  const navigationTheme = {
+    ...(isDark ? DarkTheme : DefaultTheme),
+    colors: {
+      ...(isDark ? DarkTheme.colors : DefaultTheme.colors),
+      primary: colors.brand,
+      background: colors.pageBg,
+      card: colors.surface,
+      text: colors.textPrimary,
+      border: colors.borderSubtle,
+      notification: colors.brand,
+    },
+  };
+
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={navigationTheme}>
       <StaffPortalProvider
         key={token}
         token={token}

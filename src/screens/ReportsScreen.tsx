@@ -13,6 +13,7 @@ import { useStaffPortal } from '../context/StaffPortalContext';
 import { CATEGORY_LABELS, colorFamilyForSurfaceId, moduleColorStyles, moduleIconForSurfaceId } from '../constants/modulePresentation';
 import { isPortalModuleRouteAccessible } from '../utils/portalModuleAccess';
 import { reportSurfacesByCategory, reportSurfacesFromPortal } from '../utils/reportPortal';
+import { portalKitchenMovementsEnabled } from '../utils/staffPortalPermissions';
 
 function fmtCount(n: number | null | undefined): string {
   return n == null ? '—' : String(n);
@@ -67,12 +68,14 @@ function StatusCard({ label, value, hint, onPress, accent, wide }: StatusCardPro
 function OperationalInsights({
   data,
   loading,
+  kitchenEnabled,
 }: {
   data: MobileOperationalReports | null;
   loading: boolean;
+  kitchenEnabled: boolean;
 }) {
-  const consumption = data?.store_consumption;
-  const movements = data?.movements;
+  const consumption = kitchenEnabled ? data?.store_consumption : null;
+  const movements = kitchenEnabled ? data?.movements : null;
   const procurement = data?.procurement;
   const stock = data?.stock;
 
@@ -110,7 +113,7 @@ function OperationalInsights({
           <View style={{ flexDirection: 'row', marginTop: 12, gap: 16 }}>
             <View>
               <Text style={{ ...outfit('medium', 10), color: colors.textMuted }}>STORES</Text>
-              <Text style={{ ...outfit('medium', 20), color: colors.primaryNavy, marginTop: 4 }}>{stock.stores}</Text>
+              <Text style={{ ...outfit('medium', 20), color: colors.emphasis, marginTop: 4 }}>{stock.stores}</Text>
             </View>
             {stock.low_stock_lines != null ? (
               <View>
@@ -143,8 +146,8 @@ function OperationalInsights({
           <View style={{ marginTop: 14 }}>
             <SimpleBarChart
               points={consumptionPoints}
-              barColor={colors.primaryNavy}
-              legend={[{ label: 'Quantity issued (store → kitchen)', color: colors.primaryNavy }]}
+              barColor={colors.brand}
+              legend={[{ label: 'Quantity issued (store → kitchen)', color: colors.emphasis }]}
             />
           </View>
         </View>
@@ -238,7 +241,7 @@ export function ReportsScreen() {
     } finally {
       setOperationalLoading(false);
     }
-  }, [token]);
+  }, [token, portal?.tenant_id]);
 
   useFocusEffect(
     useCallback(() => {
@@ -324,7 +327,11 @@ export function ReportsScreen() {
           ) : null}
         </View>
 
-        <OperationalInsights data={operational} loading={operationalLoading} />
+        <OperationalInsights
+          data={operational}
+          loading={operationalLoading}
+          kitchenEnabled={portalKitchenMovementsEnabled(portal)}
+        />
 
         <Text style={{ ...outfit('medium', 11), color: colors.textMuted, letterSpacing: 0.66, textTransform: 'uppercase', marginBottom: 10 }}>
           Available reports

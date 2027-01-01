@@ -352,29 +352,33 @@ export function StaffFinanceRequestWorkspaceScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.pageBg }} edges={['top', 'left', 'right']}>
       <View
         style={{
-          backgroundColor: colors.primaryNavy,
+          backgroundColor: colors.surface,
           paddingHorizontal: 12,
           paddingVertical: 12,
           flexDirection: 'row',
           alignItems: 'center',
+          borderBottomWidth: 1,
+          borderBottomColor: colors.borderSubtle,
         }}
       >
         <Pressable
           onPress={() => navigation.goBack()}
           style={{
-            width: 32,
-            height: 32,
-            borderRadius: 16,
-            backgroundColor: 'rgba(255,255,255,0.1)',
+            width: 36,
+            height: 36,
+            borderRadius: 12,
+            backgroundColor: colors.surfaceSoft,
+            borderWidth: 1,
+            borderColor: colors.borderSubtle,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Ionicons name="arrow-back" size={18} color="#fff" />
+          <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
         </Pressable>
         <View style={{ flex: 1, marginLeft: 10 }}>
-          <Text style={{ ...outfit('medium', 16), color: '#fff' }}>{detail?.ref ?? 'Draft'}</Text>
-          <Text style={{ ...outfit('regular', 12), color: 'rgba(255,255,255,0.75)' }}>
+          <Text style={{ ...outfit('medium', 16), color: colors.textPrimary }}>{detail?.ref ?? 'Draft'}</Text>
+          <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>
             {staffFinanceTypeLabel(requestType)} · {detail?.status_label ?? 'Draft'}
           </Text>
         </View>

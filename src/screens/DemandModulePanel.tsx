@@ -66,14 +66,14 @@ export function DemandModulePanel({ moduleRoute }: { moduleRoute: string }) {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-      <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable onPress={() => navigation.goBack()} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ color: '#fff' }}>{'<'}</Text>
+      <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
+        <Pressable onPress={() => navigation.goBack()} style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ color: colors.textPrimary }}>{'<'}</Text>
         </Pressable>
-        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }}>{moduleRoute}</Text>
+        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }}>{moduleRoute}</Text>
         {kind === 'plan' || kind === 'request' ? (
           <Pressable onPress={() => navigation.navigate('DemandDocumentCreate', { kind })}>
-            <Text style={{ ...outfit('medium', 12), color: '#fff' }}>Create</Text>
+            <Text style={{ ...outfit('medium', 12), color: colors.brandLink }}>Create</Text>
           </Pressable>
         ) : null}
       </View>
@@ -87,7 +87,7 @@ export function DemandModulePanel({ moduleRoute }: { moduleRoute: string }) {
             <Pressable
               key={item.id}
               onPress={() => navigation.navigate('DemandDocumentWorkspace', { kind, id: item.id })}
-              style={{ backgroundColor: '#fff', borderRadius: 12, padding: 14, marginBottom: 10 }}
+              style={{ backgroundColor: colors.surface, borderRadius: 12, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: colors.borderSubtle }}
             >
               <Text style={{ ...outfit('medium', 15), color: colors.textPrimary }}>{item.ref}</Text>
               <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>

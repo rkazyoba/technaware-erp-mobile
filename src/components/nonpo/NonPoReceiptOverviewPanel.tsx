@@ -134,17 +134,17 @@ export function NonPoReceiptOverviewPanel({
           }}
         >
           <View style={{ alignItems: 'center', flex: 1 }}>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy }}>{lineCount}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis }}>{lineCount}</Text>
             <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 2 }}>Lines</Text>
           </View>
           <View style={{ alignItems: 'center', flex: 1 }}>
-            <Text style={{ ...outfit('medium', 16), color: colors.primaryNavy }} numberOfLines={1}>
+            <Text style={{ ...outfit('medium', 16), color: colors.emphasis }} numberOfLines={1}>
               {fmtMoney(detail.total_amount, detail.base_currency)}
             </Text>
             <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 2 }}>Total</Text>
           </View>
           <View style={{ alignItems: 'center', flex: 1 }}>
-            <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>{formatDocDate(detail.document_date)}</Text>
+            <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>{formatDocDate(detail.document_date)}</Text>
             <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 2 }}>Received</Text>
           </View>
         </View>

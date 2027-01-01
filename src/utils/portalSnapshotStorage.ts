@@ -6,15 +6,23 @@ export { isPortalSnapshotFresh, PORTAL_SNAPSHOT_DISK_MAX_AGE_MS } from './portal
 
 const PREFIX = 'erp_portal_snapshot_v1:';
 
+let snapshotTenantId = '0';
+
 export type PortalSnapshotEnvelope<T> = {
   networkAt: number;
   data: T;
 };
 
+/** Keep list caches isolated per organization after a tenant switch. */
+export function setPortalSnapshotTenantId(tenantId: number | string | null | undefined): void {
+  const id = String(tenantId ?? '').trim();
+  snapshotTenantId = id !== '' && id !== '0' ? id : '0';
+}
+
 function storageKey(userId: string, snapshotKey: string): string {
   const id = userId.trim() || 'anonymous';
   const key = snapshotKey.trim().replace(/[^a-zA-Z0-9:_-]/g, '_');
-  return `${PREFIX}${id}:${key}`;
+  return `${PREFIX}${id}:t${snapshotTenantId}:${key}`;
 }
 
 export async function loadPortalSnapshot<T>(userId: string, snapshotKey: string): Promise<PortalSnapshotEnvelope<T> | null> {
@@ -72,8 +80,9 @@ export const PORTAL_SNAPSHOT_KEY_PREFIXES = [
   'finance:supplier_invoices',
 ] as const;
 
-export function logisticsSnapshotKey(basePath: string, query = ''): string {
-  return `logistics:${basePath}:${query}`;
+export function logisticsSnapshotKey(basePath: string, query = '', tenantId?: number | string | null): string {
+  const tenant = String(tenantId ?? snapshotTenantId).trim() || '0';
+  return `logistics:t${tenant}:${basePath}:${query}`;
 }
 
 export function approvalsSnapshotKey(kindFilter?: string): string {

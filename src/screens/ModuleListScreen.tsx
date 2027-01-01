@@ -21,6 +21,7 @@ import { WebPortalSurfacePanel } from '../components/WebPortalSurfacePanel';
 import { EmployeeProfileRequiredCard } from '../components/EmployeeProfileRequiredCard';
 import { StatusBadge } from '../components/StatusBadge';
 import { ModuleSearchToolbar } from '../components/ModuleSearchToolbar';
+import { ThemeToggleButton } from '../components/ThemeToggleButton';
 import { colors } from '../constants/colors';
 import { outfit } from '../constants/typography';
 import { useStaffPortal } from '../context/StaffPortalContext';
@@ -58,6 +59,7 @@ import { OperationalReportsPanel } from './OperationalReportsPanel';
 import { DemandModulePanel } from './DemandModulePanel';
 import { ReportWebExportPanel } from '../components/reports/ReportWebExportPanel';
 import { reportWebPdfPath } from '../utils/reportWebPdfUrls';
+import { navigateToEmailsTab } from '../navigation/navigateToEmailsTab';
 import type { ModulesStackParamList, RecordDetailParams } from '../navigation/moduleStackTypes';
 import { FinanceReportsPanel } from './FinanceReportsPanel';
 import { styles } from '../styles/appStyles';
@@ -379,6 +381,7 @@ export function ModuleListScreen() {
     notificationHasMore,
     notificationsUpdatedAt,
     loadNotifications,
+    openNotificationTarget,
     supportTickets,
     supportUpdatedAt,
     loadSupportTickets,
@@ -698,6 +701,10 @@ export function ModuleListScreen() {
       if (moduleRoute === 'Team KPIs' && moduleAccessGate === 'allowed') {
         navigation.replace('TeamKpis', undefined);
       }
+      if (moduleRoute === 'Emails' && moduleAccessGate === 'allowed') {
+        setPortalActiveTab('emails');
+        navigateToEmailsTab(navigation);
+      }
     }, [moduleRoute, moduleAccessGate, navigation, setPortalActiveTab, setPortalSelectedModule]),
   );
 
@@ -763,6 +770,11 @@ export function ModuleListScreen() {
   };
 
   const openNotification = (item: NotificationItem) => {
+    if ((item.module ?? '').trim() === 'Emails') {
+      void openNotificationTarget(item);
+      navigateToEmailsTab(navigation, item.target_id);
+      return;
+    }
     openRecordDetail({
       moduleRoute: 'Notifications',
       detailKind: 'notification',
@@ -775,6 +787,7 @@ export function ModuleListScreen() {
         read: item.read,
         created_at: item.created_at ?? null,
         module: item.module,
+        target_id: item.target_id,
       },
     });
   };
@@ -872,13 +885,14 @@ export function ModuleListScreen() {
   if (moduleAccessGate === 'denied') {
     return (
       <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-        <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
-          <Pressable onPress={() => navigation.goBack()} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="arrow-back" size={18} color="#fff" />
+        <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
+          <Pressable onPress={() => navigation.goBack()} style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
           </Pressable>
-          <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }} numberOfLines={1}>
+          <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }} numberOfLines={1}>
             {moduleRoute}
           </Text>
+          <ThemeToggleButton />
         </View>
         <View style={{ padding: 20 }}>
           <Text style={{ ...outfit('medium', 16), color: colors.textPrimary }}>No access</Text>
@@ -899,13 +913,14 @@ export function ModuleListScreen() {
   if (!hasListFirstUi(moduleRoute, portal)) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-        <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
-          <Pressable onPress={() => navigation.goBack()} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="arrow-back" size={18} color="#fff" />
+        <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
+          <Pressable onPress={() => navigation.goBack()} style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
           </Pressable>
-          <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }} numberOfLines={1}>
+          <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }} numberOfLines={1}>
             {moduleRoute}
           </Text>
+          <ThemeToggleButton />
         </View>
         <View style={{ padding: 20 }}>
           <Text style={{ ...outfit('regular', 14), color: colors.textSecondary }}>
@@ -928,11 +943,11 @@ export function ModuleListScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-      <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable onPress={() => navigation.goBack()} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="arrow-back" size={18} color="#fff" />
+      <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
+        <Pressable onPress={() => navigation.goBack()} style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }} numberOfLines={1}>
+        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }} numberOfLines={1}>
           {selectedModule}
         </Text>
         {!hasListFirstUi(moduleRoute, portal) ? (
@@ -1057,6 +1072,7 @@ export function ModuleListScreen() {
             <Text style={{ ...outfit('medium', 12), color: colors.accentTeal }}>Create</Text>
           </Pressable>
         ) : null}
+        <ThemeToggleButton />
       </View>
 
       {isOperationalReportMobileModule(moduleRoute) ? (
@@ -2348,7 +2364,7 @@ export function ModuleListScreen() {
               onPress={openFullWorkspace}
               style={{ marginBottom: 12, padding: 12, borderRadius: 12, borderWidth: 0.5, borderColor: colors.borderSubtle, backgroundColor: colors.surface }}
             >
-              <Text style={{ ...outfit('medium', 13), color: colors.primaryNavy }}>Reply or create tickets (full workspace)</Text>
+              <Text style={{ ...outfit('medium', 13), color: colors.emphasis }}>Reply or create tickets (full workspace)</Text>
               <Text style={{ ...outfit('regular', 12), color: colors.textSecondary, marginTop: 4 }}>Composer, replies, and cancel live in the classic panel.</Text>
             </Pressable>
             {moduleError ? (
@@ -3455,7 +3471,7 @@ export function ModuleListScreen() {
                   }}
                   style={{ marginBottom: 10, alignSelf: 'flex-start', paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, borderWidth: 0.5, borderColor: colors.primaryNavy }}
                 >
-                  <Text style={{ ...outfit('medium', 12), color: colors.primaryNavy }}>← Change store</Text>
+                  <Text style={{ ...outfit('medium', 12), color: colors.emphasis }}>← Change store</Text>
                 </Pressable>
                 <ReportWebExportPanel
                   compact

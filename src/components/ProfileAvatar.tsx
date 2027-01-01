@@ -35,7 +35,7 @@ export function ProfileAvatar({ uri, size = 72, name }: ProfileAvatarProps) {
           onError={() => setFailed(true)}
         />
       ) : (
-        <Ionicons name="person" size={Math.round(size * 0.5)} color={colors.primaryNavy} />
+        <Ionicons name="person" size={Math.round(size * 0.5)} color={colors.emphasis} />
       )}
     </View>
   );

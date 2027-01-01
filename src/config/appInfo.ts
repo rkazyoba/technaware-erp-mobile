@@ -2,6 +2,10 @@ import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { resolveApiBaseUrl } from './apiBaseUrl';
 
+export const EAS_PROJECT_ID =
+  (Constants.expoConfig?.extra as { eas?: { projectId?: string } } | undefined)?.eas?.projectId ||
+  (Constants.easConfig as { projectId?: string } | undefined)?.projectId;
+
 export const APP_INFO = {
   name: Constants.expoConfig?.name ?? 'Technaware ERP',
   version: Constants.expoConfig?.version ?? '—',

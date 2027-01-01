@@ -6,6 +6,7 @@ import { Text } from './AppTypography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '../constants/colors';
 import { outfit } from '../constants/typography';
+import { useStaffPortal } from '../context/StaffPortalContext';
 import { navigateToModulesHome } from '../navigation/navigateToProfile';
 
 type ErpTabBarProps = BottomTabBarProps & {
@@ -15,20 +16,21 @@ type ErpTabBarProps = BottomTabBarProps & {
 const TAB_META: Record<string, { label: string; icon: keyof typeof Ionicons.glyphMap }> = {
   Home: { label: 'Home', icon: 'home-outline' },
   Modules: { label: 'Modules', icon: 'grid-outline' },
-  Payslip: { label: 'Payslip', icon: 'document-text-outline' },
+  Emails: { label: 'Emails', icon: 'mail-outline' },
   Reports: { label: 'Reports', icon: 'stats-chart-outline' },
 };
 
 export function ErpTabBar({ state, navigation, onFabPress }: ErpTabBarProps) {
   const insets = useSafeAreaInsets();
   const currentName = state.routes[state.index]?.name;
+  const { mailUnreadCount } = useStaffPortal();
 
   return (
     <View
       style={{
         backgroundColor: colors.surface,
-        borderTopWidth: 0.5,
-        borderTopColor: 'rgba(0,0,0,0.08)',
+        borderTopWidth: 1,
+        borderTopColor: colors.borderSubtle,
         paddingBottom: insets.bottom > 0 ? insets.bottom : 14,
         paddingTop: 8,
         flexDirection: 'row',
@@ -52,6 +54,10 @@ export function ErpTabBar({ state, navigation, onFabPress }: ErpTabBarProps) {
             navigateToModulesHome(navigation);
             return;
           }
+          if (route.name === 'Emails') {
+            navigation.navigate('Emails', { screen: 'MailList' } as never);
+            return;
+          }
           if (!isFocused) {
             navigation.navigate(route.name as never);
           }
@@ -60,12 +66,32 @@ export function ErpTabBar({ state, navigation, onFabPress }: ErpTabBarProps) {
         return (
           <Fragment key={route.key}>
             <Pressable onPress={onPress} style={{ alignItems: 'center', minWidth: 56, paddingVertical: 4 }}>
-              <Ionicons name={meta.icon} size={22} color={isFocused ? colors.primaryNavy : colors.textMuted} />
-              <Text style={{ ...outfit('medium', 10), marginTop: 2, color: isFocused ? colors.primaryNavy : colors.textMuted }}>
+              <View>
+                <Ionicons name={meta.icon} size={22} color={isFocused ? colors.brandLink : colors.textMuted} />
+                {route.name === 'Emails' && mailUnreadCount > 0 ? (
+                  <View
+                    style={{
+                      position: 'absolute',
+                      top: -4,
+                      right: -10,
+                      minWidth: 16,
+                      height: 16,
+                      borderRadius: 8,
+                      paddingHorizontal: 4,
+                      backgroundColor: colors.brand,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Text style={{ ...outfit('medium', 9), color: '#fff' }}>{mailUnreadCount > 99 ? '99+' : String(mailUnreadCount)}</Text>
+                  </View>
+                ) : null}
+              </View>
+              <Text style={{ ...outfit('medium', 10), marginTop: 2, color: isFocused ? colors.brandLink : colors.textMuted }}>
                 {meta.label}
               </Text>
               {isFocused ? (
-                <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: colors.accentTeal, marginTop: 4 }} />
+                <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: colors.brand, marginTop: 4 }} />
               ) : (
                 <View style={{ height: 4, marginTop: 4 }} />
               )}
@@ -77,7 +103,7 @@ export function ErpTabBar({ state, navigation, onFabPress }: ErpTabBarProps) {
                   width: 44,
                   height: 44,
                   borderRadius: 22,
-                  backgroundColor: colors.accentTeal,
+                  backgroundColor: colors.brand,
                   alignItems: 'center',
                   justifyContent: 'center',
                   marginHorizontal: 10,

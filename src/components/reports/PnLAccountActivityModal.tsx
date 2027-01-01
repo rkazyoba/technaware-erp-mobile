@@ -69,7 +69,7 @@ export function PnLAccountActivityModal({
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 0.5, borderBottomColor: colors.borderSubtle }}>
           <Pressable onPress={onClose} style={{ padding: 8, marginRight: 8 }}>
             <Text style={{ ...outfit('medium', 14), color: colors.accentTeal }}>Close</Text>
@@ -102,7 +102,7 @@ export function PnLAccountActivityModal({
           <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 48 }}>
             <View style={{ padding: 14, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
               <Text style={{ ...outfit('regular', 12), color: colors.textSecondary }}>P&L amount (period)</Text>
-              <Text style={{ ...outfit('medium', 20), color: colors.primaryNavy, marginTop: 4 }}>{fmtMoney(data.summary.period_amount)}</Text>
+              <Text style={{ ...outfit('medium', 20), color: colors.emphasis, marginTop: 4 }}>{fmtMoney(data.summary.period_amount)}</Text>
               <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 6 }}>
                 Dr {fmtMoney(data.summary.debit)} · Cr {fmtMoney(data.summary.credit)}
               </Text>

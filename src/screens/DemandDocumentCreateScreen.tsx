@@ -108,7 +108,7 @@ export function DemandDocumentCreateScreen() {
               onChangeText={setNeededBy}
               placeholder="YYYY-MM-DD"
               placeholderTextColor={colors.textMuted}
-              style={{ backgroundColor: '#fff', borderRadius: 12, padding: 12, marginBottom: 8 }}
+              style={{ backgroundColor: colors.surface, borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: colors.borderSubtle }}
             />
           </>
         )}

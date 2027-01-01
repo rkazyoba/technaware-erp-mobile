@@ -1,11 +1,7 @@
 import type { NavigationProp, ParamListBase } from '@react-navigation/native';
 
-/** Payslip tab lives on the root tab navigator, not inside the Modules stack. */
+/** Payslip now opens from the Modules stack after Emails replaced the dock tab. */
 export function navigateToPayslipTab(navigation: NavigationProp<ParamListBase>): void {
-  const tabNav = navigation.getParent();
-  if (tabNav) {
-    tabNav.navigate('Payslip' as never);
-    return;
-  }
-  navigation.navigate('Payslip' as never);
+  const tabNav = navigation.getParent() ?? navigation;
+  tabNav.navigate('Modules' as never, { screen: 'Payslip' } as never);
 }

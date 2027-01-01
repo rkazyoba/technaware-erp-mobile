@@ -53,7 +53,7 @@ export function PosBarcodeScannerModal({ visible, onClose, onScan }: Props) {
               Camera access is required to scan product barcodes.
             </Text>
             <Pressable style={styles.permissionBtn} onPress={() => void requestPermission()}>
-              <Text style={{ ...outfit('semibold', 14), color: colors.primaryNavy }}>Allow camera</Text>
+              <Text style={{ ...outfit('semibold', 14), color: colors.emphasis }}>Allow camera</Text>
             </Pressable>
           </View>
         ) : (

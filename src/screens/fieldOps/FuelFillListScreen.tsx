@@ -115,40 +115,44 @@ export function FuelFillListScreen() {
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
       <View
         style={{
-          backgroundColor: colors.primaryNavy,
+          backgroundColor: colors.surface,
           paddingHorizontal: 12,
           paddingVertical: 12,
           flexDirection: 'row',
           alignItems: 'center',
+          borderBottomWidth: 1,
+          borderBottomColor: colors.borderSubtle,
         }}
       >
         <Pressable
           onPress={() => navigation.goBack()}
           style={{
-            width: 32,
-            height: 32,
-            borderRadius: 16,
-            backgroundColor: 'rgba(255,255,255,0.1)',
+            width: 36,
+            height: 36,
+            borderRadius: 12,
+            backgroundColor: colors.surfaceSoft,
+            borderWidth: 1,
+            borderColor: colors.borderSubtle,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Ionicons name="arrow-back" size={18} color="#fff" />
+          <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }}>Fuel consumption</Text>
+        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }}>Fuel consumption</Text>
         {canCreate ? (
           <Pressable
             onPress={() => navigation.navigate('FuelFillForm')}
             style={{
-              width: 32,
-              height: 32,
-              borderRadius: 16,
-              backgroundColor: 'rgba(255,255,255,0.15)',
+              width: 36,
+              height: 36,
+              borderRadius: 12,
+              backgroundColor: colors.brand,
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <Ionicons name="add" size={20} color="#fff" />
+            <Ionicons name="add" size={20} color={colors.brandOn} />
           </Pressable>
         ) : null}
       </View>
@@ -169,7 +173,7 @@ export function FuelFillListScreen() {
               style={[styles.leaveTypeChip, !vehicleId ? styles.leaveTypeChipActive : null]}
               onPress={() => setVehicleId('')}
             >
-              <Text style={styles.menuChipText}>All vehicles</Text>
+              <Text style={!vehicleId ? styles.leaveTypeChipTextActive : styles.menuChipText}>All vehicles</Text>
             </Pressable>
             {vehicles.map((v) => (
               <Pressable
@@ -177,7 +181,7 @@ export function FuelFillListScreen() {
                 style={[styles.leaveTypeChip, vehicleId === v.id ? styles.leaveTypeChipActive : null]}
                 onPress={() => setVehicleId(v.id)}
               >
-                <Text style={styles.menuChipText}>{v.registration_number}</Text>
+                <Text style={vehicleId === v.id ? styles.leaveTypeChipTextActive : styles.menuChipText}>{v.registration_number}</Text>
               </Pressable>
             ))}
           </View>
@@ -190,7 +194,7 @@ export function FuelFillListScreen() {
               style={[styles.leaveTypeChip, !stationId ? styles.leaveTypeChipActive : null]}
               onPress={() => setStationId('')}
             >
-              <Text style={styles.menuChipText}>All stations</Text>
+              <Text style={!stationId ? styles.leaveTypeChipTextActive : styles.menuChipText}>All stations</Text>
             </Pressable>
             {stations.map((s) => (
               <Pressable
@@ -198,7 +202,7 @@ export function FuelFillListScreen() {
                 style={[styles.leaveTypeChip, stationId === s.id ? styles.leaveTypeChipActive : null]}
                 onPress={() => setStationId(s.id)}
               >
-                <Text style={styles.menuChipText}>{s.code}</Text>
+                <Text style={stationId === s.id ? styles.leaveTypeChipTextActive : styles.menuChipText}>{s.code}</Text>
               </Pressable>
             ))}
           </View>
@@ -208,7 +212,7 @@ export function FuelFillListScreen() {
           style={[styles.leaveTypeChip, includeVoided ? styles.leaveTypeChipActive : null, { alignSelf: 'flex-start', marginBottom: 12 }]}
           onPress={() => setIncludeVoided((v) => !v)}
         >
-          <Text style={styles.menuChipText}>{includeVoided ? 'Including voided' : 'Hide voided'}</Text>
+          <Text style={includeVoided ? styles.leaveTypeChipTextActive : styles.menuChipText}>{includeVoided ? 'Including voided' : 'Hide voided'}</Text>
         </Pressable>
 
         {canCreate ? (

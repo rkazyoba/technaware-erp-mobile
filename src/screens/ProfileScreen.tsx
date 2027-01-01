@@ -6,8 +6,10 @@ import { ActivityIndicator, Linking, Pressable, ScrollView, View } from 'react-n
 import { Text } from '../components/AppTypography';
 import { ProfileAvatar } from '../components/ProfileAvatar';
 import { TenantSwitcherPanel } from '../components/TenantSwitcherPanel';
+import { ThemeToggleButton } from '../components/ThemeToggleButton';
 import { colors } from '../constants/colors';
 import { outfit } from '../constants/typography';
+import { useTheme } from '../context/ThemeContext';
 import { useStaffPortal } from '../context/StaffPortalContext';
 import type { ModulesStackParamList } from '../navigation/moduleStackTypes';
 import { leaveProfileScreen } from '../navigation/navigateToProfile';
@@ -30,6 +32,7 @@ function DetailRow({ label, value, sub }: { label: string; value: string; sub?: 
 
 export function ProfileScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<ModulesStackParamList>>();
+  const { isDark, setMode } = useTheme();
   const [tenantBusy, setTenantBusy] = useState(false);
   const sp = useStaffPortal();
   const {
@@ -61,14 +64,15 @@ export function ProfileScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-      <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
+      <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
         <Pressable
           onPress={() => leaveProfileScreen(navigation)}
-          style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}
+          style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}
         >
-          <Ionicons name="arrow-back" size={18} color="#fff" />
+          <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }}>Profile</Text>
+        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }}>Profile</Text>
+        <ThemeToggleButton />
       </View>
 
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
@@ -98,6 +102,40 @@ export function ProfileScreen() {
             <Ionicons name="camera-outline" size={16} color={colors.linkBlue} />
             <Text style={{ ...outfit('medium', 12), color: colors.linkBlue }}>Update photo on web ERP</Text>
           </Pressable>
+        </View>
+
+        <View style={{ backgroundColor: colors.surface, borderRadius: 14, padding: 14, borderWidth: 0.5, borderColor: colors.borderSubtle, marginBottom: 16 }}>
+          <Text style={{ ...outfit('medium', 14), color: colors.textPrimary, marginBottom: 10 }}>Appearance</Text>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <Pressable
+              onPress={() => setMode('light')}
+              style={{
+                flex: 1,
+                paddingVertical: 10,
+                borderRadius: 12,
+                alignItems: 'center',
+                borderWidth: 1,
+                borderColor: !isDark ? colors.brand : colors.borderSubtle,
+                backgroundColor: !isDark ? colors.brandPale : colors.surfaceSoft,
+              }}
+            >
+              <Text style={{ ...outfit('medium', 13), color: !isDark ? colors.brandLink : colors.textSecondary }}>Light</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => setMode('dark')}
+              style={{
+                flex: 1,
+                paddingVertical: 10,
+                borderRadius: 12,
+                alignItems: 'center',
+                borderWidth: 1,
+                borderColor: isDark ? colors.brand : colors.borderSubtle,
+                backgroundColor: isDark ? colors.brandPale : colors.surfaceSoft,
+              }}
+            >
+              <Text style={{ ...outfit('medium', 13), color: isDark ? colors.brandLink : colors.textSecondary }}>Dark</Text>
+            </Pressable>
+          </View>
         </View>
 
         {portal ? (
@@ -189,16 +227,16 @@ export function ProfileScreen() {
             paddingVertical: 14,
             borderRadius: 12,
             borderWidth: 0.5,
-            borderColor: colors.primaryNavy,
+            borderColor: colors.emphasis,
             alignItems: 'center',
             marginBottom: 10,
             opacity: loading || tenantBusy ? 0.65 : isOffline ? 0.5 : 1,
           }}
         >
           {loading ? (
-            <ActivityIndicator color={colors.primaryNavy} />
+            <ActivityIndicator color={colors.emphasis} />
           ) : (
-            <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>
+            <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>
               {isOffline ? 'Sync account (offline)' : 'Sync account'}
             </Text>
           )}

@@ -293,7 +293,7 @@ export function DeliveryNoteLinesScreen() {
                         {(ln.category ?? ln.note) ? (
                           <Text style={{ ...outfit('regular', 12), color: colors.textMuted, marginTop: 4 }}>{ln.category ?? ln.note}</Text>
                         ) : null}
-                        <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy, marginTop: 8 }}>
+                        <Text style={{ ...outfit('medium', 14), color: colors.emphasis, marginTop: 8 }}>
                           Qty {ln.quantity}
                           {ln.unit ? ` ${ln.unit}` : ''}
                         </Text>

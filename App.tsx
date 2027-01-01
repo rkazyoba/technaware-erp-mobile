@@ -8,7 +8,9 @@ import {
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StatusBar as RNStatusBar, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, StatusBar as RNStatusBar, View } from 'react-native';
+import { BrandSplash } from './src/components/BrandSplash';
+import { AppUpdatePrompt } from './src/components/AppUpdatePrompt';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   API_BASE_URL,
@@ -25,6 +27,7 @@ import { authTheme } from './src/constants/authTheme';
 import { colors } from './src/constants/colors';
 import { AppNavigator } from './src/navigation/AppNavigator';
 import { NetworkStatusProvider } from './src/context/NetworkStatusContext';
+import { ThemeProvider, useTheme } from './src/context/ThemeContext';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { PinLoginScreen } from './src/screens/PinLoginScreen';
 import { PinSetupScreen } from './src/screens/PinSetupScreen';
@@ -42,6 +45,7 @@ import {
   saveRememberedUsername,
 } from './src/sessionStorage';
 import { styles } from './src/styles/appStyles';
+import { registerStaffPush } from './src/notifications/push';
 import { MobilePortalBootstrap, RefreshProfileOptions, SignedInUser } from './src/types/app';
 import {
   clearDevicePinForBiometric,
@@ -68,6 +72,7 @@ type PendingPinSetup = {
 
 function AppContent() {
   const insets = useSafeAreaInsets();
+  const { ready: themeReady, isDark } = useTheme();
   const [fontsLoaded] = useFonts({
     Outfit_400Regular,
     Outfit_500Medium,
@@ -100,11 +105,17 @@ function AppContent() {
   const isAuthed = useMemo(() => token.length > 0, [token]);
   const appBaseUrl = API_BASE_URL.replace('/api/v1', '');
   const logoUri = `${appBaseUrl}/backend/assets/img/logo.png`;
-  const statusBarBg = isAuthed ? colors.primaryNavy : authTheme.bg;
+  const statusBarBg = isAuthed ? colors.pageBg : colors.primaryNavy;
+  const statusBarStyle = isAuthed ? (isDark ? 'light' : 'dark') : 'light';
 
   useEffect(() => {
     activeTokenRef.current = token;
   }, [token]);
+
+  useEffect(() => {
+    if (!isAuthed) return;
+    void registerStaffPush(token).catch(() => undefined);
+  }, [isAuthed, token]);
 
   const showToast = useCallback((message: string, type: ToastType = 'info') => {
     if (toastTimerRef.current) {
@@ -126,12 +137,6 @@ function AppContent() {
       }
     };
   }, []);
-
-  useEffect(() => {
-    if (fontsLoaded && !hydrating) {
-      void SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded, hydrating]);
 
   const clearSignedInState = useCallback(async (userId = '') => {
     if (userId !== '') {
@@ -502,8 +507,8 @@ function AppContent() {
     });
   }, [deviceRegistration, showToast, token, user?.id]);
 
-  if (hydrating || !fontsLoaded) {
-    return null;
+  if (hydrating || !fontsLoaded || !themeReady) {
+    return <BrandSplash />;
   }
 
   const renderAuthScreen = () => {
@@ -535,41 +540,40 @@ function AppContent() {
     }
 
     return (
-      <ScrollView
-        style={styles.loginScroll}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={styles.loginContainer}
-        showsVerticalScrollIndicator={false}
-      >
-        <LoginScreen
-          logoUri={logoUri}
-          username={username}
-          password={password}
-          showPassword={showPassword}
-          rememberMe={rememberMe}
-          loading={loading}
-          onChangeUsername={setUsername}
-          onChangePassword={setPassword}
-          onTogglePassword={() => setShowPassword((prev) => !prev)}
-          onToggleRememberMe={() => setRememberMe((prev) => !prev)}
-          onForgotPassword={() => showToast('Sign in with your username and password, then create a new PIN.', 'info')}
-          onLogin={() => void handleCredentialLogin()}
-        />
-      </ScrollView>
+      <LoginScreen
+        logoUri={logoUri}
+        username={username}
+        password={password}
+        showPassword={showPassword}
+        rememberMe={rememberMe}
+        loading={loading}
+        onChangeUsername={setUsername}
+        onChangePassword={setPassword}
+        onTogglePassword={() => setShowPassword((prev) => !prev)}
+        onToggleRememberMe={() => setRememberMe((prev) => !prev)}
+        onForgotPassword={() => showToast('Sign in with your username and password, then create a new PIN.', 'info')}
+        onLogin={() => void handleCredentialLogin()}
+      />
     );
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: isAuthed ? colors.pageBg : authTheme.bg }}>
-      {isAuthed ? <View style={{ height: insets.top, backgroundColor: statusBarBg }} /> : null}
-      {Platform.OS === 'android' ? <RNStatusBar translucent backgroundColor="transparent" barStyle="light-content" /> : null}
+      <View style={{ height: insets.top, backgroundColor: statusBarBg }} />
+      {Platform.OS === 'android' ? (
+        <RNStatusBar
+          translucent
+          backgroundColor="transparent"
+          barStyle={isAuthed && !isDark ? 'dark-content' : 'light-content'}
+        />
+      ) : null}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{ flex: 1, backgroundColor: isAuthed ? colors.pageBg : authTheme.bg }}
       >
-        <StatusBar style="light" />
+        <StatusBar style={statusBarStyle} />
         {!isAuthed ? (
-          <SafeAreaView style={styles.safeLogin} edges={['top', 'bottom']}>
+          <SafeAreaView style={styles.safeLogin} edges={['bottom']}>
             {renderAuthScreen()}
           </SafeAreaView>
         ) : (
@@ -585,6 +589,7 @@ function AppContent() {
           />
         )}
         <Toast visible={toastVisible} message={toastMessage} type={toastType} />
+        <AppUpdatePrompt />
       </KeyboardAvoidingView>
     </View>
   );
@@ -593,9 +598,11 @@ function AppContent() {
 export default function App() {
   return (
     <SafeAreaProvider>
-      <NetworkStatusProvider>
-        <AppContent />
-      </NetworkStatusProvider>
+      <ThemeProvider>
+        <NetworkStatusProvider>
+          <AppContent />
+        </NetworkStatusProvider>
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }

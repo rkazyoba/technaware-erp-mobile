@@ -100,11 +100,11 @@ export function KpiDetailScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.pageBg }} edges={['top', 'left', 'right']}>
-      <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle, gap: 8 }}>
         <Pressable onPress={() => navigation.goBack()} hitSlop={8}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ color: '#fff', fontFamily: outfit.semiBold, fontSize: 17, flex: 1 }} numberOfLines={1}>
+        <Text style={{ color: colors.textPrimary, fontFamily: outfit.semiBold, fontSize: 17, flex: 1 }} numberOfLines={1}>
           {detail?.title ?? 'KPI'}
         </Text>
       </View>
@@ -118,7 +118,7 @@ export function KpiDetailScreen() {
           {error ? <Text style={{ color: colors.trendDown }}>{error}</Text> : null}
           {detail ? (
             <>
-              <View style={{ backgroundColor: '#fff', borderRadius: 10, padding: 14, borderWidth: 1, borderColor: '#e8ecf0' }}>
+              <View style={{ backgroundColor: colors.surface, borderRadius: 10, padding: 14, borderWidth: 1, borderColor: colors.borderSubtle }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
                   <StatusBadge label={detail.status} />
                   {detail.achievement_pct != null ? (
@@ -149,8 +149,8 @@ export function KpiDetailScreen() {
                         padding: 10,
                         borderRadius: 8,
                         borderWidth: 1,
-                        borderColor: taskId === t.id ? colors.accentTeal : '#e8ecf0',
-                        backgroundColor: '#fff',
+                        borderColor: taskId === t.id ? colors.accentTeal : colors.borderSubtle,
+                        backgroundColor: colors.surface,
                       }}
                     >
                       <Text style={{ fontFamily: outfit.medium }}>{t.title}</Text>
@@ -161,7 +161,7 @@ export function KpiDetailScreen() {
                 </View>
               ) : null}
 
-              <View style={{ backgroundColor: '#fff', borderRadius: 10, padding: 14, borderWidth: 1, borderColor: '#e8ecf0', gap: 10 }}>
+              <View style={{ backgroundColor: colors.surface, borderRadius: 10, padding: 14, borderWidth: 1, borderColor: colors.borderSubtle, gap: 10 }}>
                 <Text style={{ fontFamily: outfit.semiBold }}>Submit progress</Text>
                 <TextInput
                   value={value}
@@ -197,7 +197,7 @@ export function KpiDetailScreen() {
                 <View style={{ gap: 8 }}>
                   <Text style={{ fontFamily: outfit.semiBold }}>Recent progress</Text>
                   {detail.progress_logs.map((log) => (
-                    <View key={log.id} style={{ backgroundColor: '#fff', padding: 10, borderRadius: 8, borderWidth: 1, borderColor: '#e8ecf0' }}>
+                    <View key={log.id} style={{ backgroundColor: colors.surface, padding: 10, borderRadius: 8, borderWidth: 1, borderColor: colors.borderSubtle }}>
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                         <Text style={{ fontFamily: outfit.medium }}>{log.value}</Text>
                         <StatusBadge label={log.approval_status} />

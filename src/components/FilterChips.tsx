@@ -20,15 +20,15 @@ export function FilterChips({ items, activeKey, onChange }: FilterChipsProps) {
             key={c.key}
             onPress={() => onChange(c.key)}
             style={{
-              backgroundColor: active ? colors.primaryNavy : colors.surface,
-              borderWidth: 0.5,
-              borderColor: active ? colors.primaryNavy : colors.borderSubtle,
+              backgroundColor: active ? colors.brand : colors.surfaceSoft,
+              borderWidth: 1,
+              borderColor: active ? colors.brand : colors.borderSubtle,
               borderRadius: 20,
               paddingVertical: 6,
               paddingHorizontal: 12,
             }}
           >
-            <Text style={{ fontSize: 11, fontWeight: '500', color: active ? '#fff' : colors.textSecondary }}>{c.label}</Text>
+            <Text style={{ fontSize: 12, fontWeight: '600', color: active ? colors.brandOn : colors.textPrimary }}>{c.label}</Text>
           </Pressable>
         );
       })}

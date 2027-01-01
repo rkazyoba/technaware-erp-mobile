@@ -3,16 +3,17 @@
     "name": "Technaware ERP",
     "slug": "erp-mobile",
     "owner": "christopj",
-    "version": "1.0.2",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "package": "tz.co.technawaresolutions.erpmobile",
-      "versionCode": 2,
+      "versionCode": 3,
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
@@ -23,12 +24,14 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "expo-notifications",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/splash.png",
-          "resizeMode": "cover",
-          "backgroundColor": "#0d1b3e"
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#05081C",
+          "imageWidth": 220
         }
       ],
       "expo-font",
@@ -44,6 +47,7 @@
       ]
     ],
     "extra": {
+      "apiBaseUrl": "https://technawaresolutions.co.tz/api/v1",
       "eas": {
         "projectId": "2384d97d-533c-42c3-b8a3-a381cd7bf8db"
       }

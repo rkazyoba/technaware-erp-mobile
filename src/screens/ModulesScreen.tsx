@@ -4,11 +4,12 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { Text, TextInput } from '../components/AppTypography';
-import { colors } from '../constants/colors';
+import { colors, radii } from '../constants/colors';
 import { outfit } from '../constants/typography';
 import { CATEGORY_LABELS, colorFamilyForSurfaceId, moduleColorStyles, moduleIconForSurfaceId } from '../constants/modulePresentation';
 import { PortalHeaderActions } from '../components/PortalHeaderActions';
 import { TopBar, TopBarIconButton } from '../components/TopBar';
+import { navigateToEmailsTab } from '../navigation/navigateToEmailsTab';
 import { navigateToPayslipTab } from '../navigation/navigateToPayslipTab';
 import { useStaffPortal } from '../context/StaffPortalContext';
 import type { MobilePortalRow } from '../types/app';
@@ -124,8 +125,13 @@ export function ModulesScreen() {
       return;
     }
     await pushRecent(row.id);
-    sp.setPortalActiveTab('modules');
     sp.setPortalSelectedModule(route);
+    if (route === 'Emails') {
+      sp.setPortalActiveTab('emails');
+      navigateToEmailsTab(navigation);
+      return;
+    }
+    sp.setPortalActiveTab('modules');
     if (route === 'Approvals') {
       navigation.navigate('Approvals', {});
       return;
@@ -155,18 +161,18 @@ export function ModulesScreen() {
         <View
           style={{
             backgroundColor: colors.surface,
-            borderRadius: 12,
+            borderRadius: radii.field,
             paddingHorizontal: 12,
-            paddingVertical: 9,
-            borderWidth: 0.5,
-            borderColor: colors.borderSubtle,
+            paddingVertical: 10,
+            borderWidth: 1,
+            borderColor: colors.fieldBorder,
             flexDirection: 'row',
             alignItems: 'center',
             gap: 8,
           }}
         >
           <Ionicons name="search-outline" size={16} color={colors.textMuted} />
-          <TextInput value={q} onChangeText={setQ} placeholder="Search modules..." placeholderTextColor={colors.textMuted} style={{ flex: 1, fontSize: 14 }} />
+          <TextInput value={q} onChangeText={setQ} placeholder="Search modules..." placeholderTextColor={colors.textMuted} style={{ flex: 1, ...outfit('regular', 14), color: colors.textPrimary }} />
         </View>
       </View>
 
@@ -280,7 +286,7 @@ export function ModulesScreen() {
         {grouped.map(([cat, rows]) => (
           <View key={cat} style={{ marginTop: 8 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12 }}>
-              <Text style={{ fontSize: 10, fontWeight: '500', color: colors.textMuted, letterSpacing: 0.7, textTransform: 'uppercase' }}>
+              <Text style={{ ...outfit('semibold', 11), color: colors.textMuted, letterSpacing: 0.7, textTransform: 'uppercase' }}>
                 {categoryLabel(cat)}
               </Text>
               <View style={{ flex: 1, height: 0.5, backgroundColor: 'rgba(0,0,0,0.08)' }} />
@@ -297,16 +303,16 @@ export function ModulesScreen() {
                       style={{
                         width: '48%',
                         backgroundColor: colors.surface,
-                        borderRadius: 14,
+                        borderRadius: radii.card,
                         padding: 14,
-                        borderWidth: 0.5,
+                        borderWidth: 1,
                         borderColor: colors.borderSubtle,
                       }}
                     >
                       <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: fam.bg, alignItems: 'center', justifyContent: 'center' }}>
                         <Ionicons name={icon} size={18} color={fam.fg} />
                       </View>
-                      <Text style={{ fontSize: 12, fontWeight: '500', color: colors.textPrimary, marginTop: 10 }} numberOfLines={2}>
+                      <Text style={{ ...outfit('medium', 13), color: colors.textPrimary, marginTop: 10 }} numberOfLines={2}>
                         {row.label ?? row.route}
                       </Text>
                     </Pressable>
@@ -314,7 +320,7 @@ export function ModulesScreen() {
                 })}
               </View>
             ) : (
-              <View style={{ marginHorizontal: 16, backgroundColor: colors.surface, borderRadius: 14, borderWidth: 0.5, borderColor: colors.borderSubtle }}>
+              <View style={{ marginHorizontal: 16, backgroundColor: colors.surface, borderRadius: radii.card, borderWidth: 1, borderColor: colors.borderSubtle }}>
                 {rows.map((row, idx) => {
                   const fam = moduleColorStyles(colorFamilyForSurfaceId(row.id));
                   const icon = moduleIconForSurfaceId(row.id) as keyof typeof Ionicons.glyphMap;
@@ -327,7 +333,7 @@ export function ModulesScreen() {
                         alignItems: 'center',
                         paddingHorizontal: 12,
                         paddingVertical: 12,
-                        borderBottomWidth: idx === rows.length - 1 ? 0 : 0.5,
+                        borderBottomWidth: idx === rows.length - 1 ? 0 : 1,
                         borderBottomColor: colors.borderSubtle,
                         gap: 10,
                       }}
@@ -336,9 +342,9 @@ export function ModulesScreen() {
                         <Ionicons name={icon} size={18} color={fam.fg} />
                       </View>
                       <View style={{ flex: 1, minWidth: 0 }}>
-                        <Text style={{ fontSize: 13, fontWeight: '500', color: colors.textPrimary }}>{row.label ?? row.route}</Text>
+                        <Text style={{ ...outfit('medium', 13), color: colors.textPrimary }}>{row.label ?? row.route}</Text>
                         {row.description ? (
-                          <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 3 }} numberOfLines={2}>
+                          <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 3 }} numberOfLines={2}>
                             {row.description}
                           </Text>
                         ) : null}

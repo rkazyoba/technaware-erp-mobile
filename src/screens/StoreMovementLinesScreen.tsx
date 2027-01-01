@@ -34,7 +34,7 @@ import { outfit } from '../constants/typography';
 import { useStaffPortal } from '../context/StaffPortalContext';
 import type { ModulesStackParamList } from '../navigation/moduleStackTypes';
 import { isPortalModuleRouteAccessible, portalModuleAccessGate } from '../utils/portalModuleAccess';
-import { staffPortalHasPermission } from '../utils/staffPortalPermissions';
+import { portalKitchenMovementsEnabled, staffPortalHasPermission } from '../utils/staffPortalPermissions';
 import { canPerformWrite } from '../utils/writeGate';
 
 export function StoreMovementLinesScreen() {
@@ -65,6 +65,9 @@ export function StoreMovementLinesScreen() {
   }, [docKind, portal]);
 
   const canView = useMemo(() => {
+    if (!portalKitchenMovementsEnabled(portal)) {
+      return false;
+    }
     if (docKind === 'kitchen_to_store') {
       return (
         canEdit

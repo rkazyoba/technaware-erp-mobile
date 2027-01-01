@@ -4,6 +4,7 @@ import { Image, Pressable, Text, View } from 'react-native';
 import { PinAuthShell } from '../components/PinAuthShell';
 import { PinDots } from '../components/PinDots';
 import { PinSecurityIcon } from '../components/PinSecurityIcon';
+import { ThemeToggleButton } from '../components/ThemeToggleButton';
 import { authTheme } from '../constants/authTheme';
 import { pinAuthStyles as styles } from '../styles/pinAuthStyles';
 import { authenticateWithBiometric, BiometricKind, getBiometricSupport } from '../utils/biometricAuth';
@@ -136,20 +137,25 @@ export function PinLoginScreen({
       onBackspace={handleBackspace}
       header={
         <View style={styles.brandWrap}>
-          {!logoFailed ? (
-            <Image
-              source={{ uri: logoUri }}
-              style={styles.loginLogo}
-              resizeMode="contain"
-              accessibilityLabel="Technaware logo"
-              onError={() => setLogoFailed(true)}
-            />
-          ) : (
-            <View style={styles.loginLogoFallback}>
-              <Text style={styles.loginLogoFallbackTitle}>TECHNAWARE</Text>
-              <Text style={styles.loginLogoFallbackTagline}>We offer Solutions</Text>
+          <View style={styles.brandPanel}>
+            <View style={{ position: 'absolute', top: 12, right: 16, zIndex: 2 }}>
+              <ThemeToggleButton onBrandPanel />
             </View>
-          )}
+            {!logoFailed ? (
+              <Image
+                source={{ uri: logoUri }}
+                style={styles.loginLogo}
+                resizeMode="contain"
+                accessibilityLabel="Technaware logo"
+                onError={() => setLogoFailed(true)}
+              />
+            ) : (
+              <View style={styles.loginLogoFallback}>
+                <Text style={styles.loginLogoFallbackTitle}>TECHNAWARE</Text>
+                <Text style={styles.loginLogoFallbackTagline}>We offer Solutions</Text>
+              </View>
+            )}
+          </View>
 
           <PinSecurityIcon />
 

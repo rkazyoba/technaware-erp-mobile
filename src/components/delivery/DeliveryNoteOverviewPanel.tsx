@@ -76,7 +76,7 @@ export function DeliveryNoteOverviewPanel({ detail, lineCount }: Props) {
           }}
         >
           <View style={{ alignItems: 'center', flex: 1 }}>
-            <Text style={{ ...outfit('medium', 18), color: colors.primaryNavy }}>{lineCount}</Text>
+            <Text style={{ ...outfit('medium', 18), color: colors.emphasis }}>{lineCount}</Text>
             <Text style={{ ...outfit('regular', 11), color: colors.textMuted, marginTop: 2 }}>Lines</Text>
           </View>
           <View style={{ width: 0.5, backgroundColor: colors.borderSubtle }} />

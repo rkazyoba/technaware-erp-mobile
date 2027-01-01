@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, View, type ViewStyle } from 'react-native';
 import { Text } from './AppTypography';
-import { colors } from '../constants/colors';
+import { colors, radii } from '../constants/colors';
 import { outfit } from '../constants/typography';
+import { ThemeToggleButton } from './ThemeToggleButton';
 
 type IconButtonProps = {
   onPress: () => void;
@@ -15,10 +16,12 @@ function IconButton({ onPress, children }: IconButtonProps) {
     <Pressable
       onPress={onPress}
       style={{
-        width: 32,
-        height: 32,
-        borderRadius: 16,
-        backgroundColor: 'rgba(255,255,255,0.1)',
+        width: 36,
+        height: 36,
+        borderRadius: radii.field,
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.borderSubtle,
         alignItems: 'center',
         justifyContent: 'center',
       }}
@@ -41,12 +44,14 @@ export function TopBar({ title, subtitle, left, right, style }: TopBarProps) {
     <View
       style={[
         {
-          backgroundColor: colors.primaryNavy,
+          backgroundColor: colors.surface,
           paddingHorizontal: 16,
-          paddingVertical: 14,
+          paddingVertical: 12,
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
+          borderBottomWidth: 1,
+          borderBottomColor: colors.borderSubtle,
         },
         style,
       ]}
@@ -55,16 +60,19 @@ export function TopBar({ title, subtitle, left, right, style }: TopBarProps) {
         {left}
         {title ? (
           <View style={{ flex: 1 }}>
-            <Text style={{ ...outfit('medium', 17), color: '#fff' }}>{title}</Text>
+            <Text style={{ ...outfit('semibold', 17), color: colors.textPrimary }}>{title}</Text>
             {subtitle ? (
-              <Text style={{ ...outfit('regular', 11), color: 'rgba(255,255,255,0.55)', marginTop: 2 }}>{subtitle}</Text>
+              <Text style={{ ...outfit('regular', 12), color: colors.textSecondary, marginTop: 2 }}>{subtitle}</Text>
             ) : null}
           </View>
         ) : (
           <View style={{ flex: 1 }} />
         )}
       </View>
-      {right}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        {right}
+        {right ? null : <ThemeToggleButton />}
+      </View>
     </View>
   );
 }
@@ -72,7 +80,7 @@ export function TopBar({ title, subtitle, left, right, style }: TopBarProps) {
 export function TopBarIconButton({
   name,
   onPress,
-  color = '#fff',
+  color = colors.textPrimary,
 }: {
   name: keyof typeof Ionicons.glyphMap;
   onPress: () => void;

@@ -31,9 +31,34 @@ export const STORE_MOVEMENT_KIND_PERMISSIONS: Record<string, readonly string[]> 
 
 const STORE_MOVEMENT_KIND_ORDER = ['k2s', 's2k', 'inter_rcpt', 'inter_issue'] as const;
 
+const STORE_MOVEMENT_KIND_FEATURES: Record<(typeof STORE_MOVEMENT_KIND_ORDER)[number], string> = {
+  k2s: 'store_issues.kitchen',
+  s2k: 'store_issues.kitchen',
+  inter_rcpt: 'store_issues.receipt_store',
+  inter_issue: 'store_issues.issue_store',
+};
+
+/** True when the tenant module/feature map allows this key. Missing maps stay open until bootstrap loads. */
+export function portalTenantFeatureEnabled(
+  portal: MobilePortalBootstrap | null | undefined,
+  feature: string,
+): boolean {
+  const map = portal?.tenant_modules;
+  if (!map || typeof map !== 'object') {
+    return true;
+  }
+  return map[feature] === true;
+}
+
+export function portalKitchenMovementsEnabled(portal: MobilePortalBootstrap | null | undefined): boolean {
+  return portalTenantFeatureEnabled(portal, 'store_issues.kitchen');
+}
+
 /** Tab ids the current user may use under Store movements (native lists). */
 export function visibleStoreMovementKindsForPortal(portal: MobilePortalBootstrap | null): string[] {
-  return STORE_MOVEMENT_KIND_ORDER.filter((id) =>
-    staffPortalHasAnyPermission(portal, STORE_MOVEMENT_KIND_PERMISSIONS[id] ?? []),
+  return STORE_MOVEMENT_KIND_ORDER.filter(
+    (id) =>
+      portalTenantFeatureEnabled(portal, STORE_MOVEMENT_KIND_FEATURES[id]) &&
+      staffPortalHasAnyPermission(portal, STORE_MOVEMENT_KIND_PERMISSIONS[id] ?? []),
   );
 }

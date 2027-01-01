@@ -1408,6 +1408,32 @@ async function request<T>(path: string, init?: ApiRequestInit): Promise<ApiEnvel
   }
 }
 
+export type StaffAppUpdateInfo = {
+  update_available: boolean;
+  installed_version_code: number | null;
+  latest: {
+    id: number;
+    app_kind: string;
+    label: string;
+    version_name: string;
+    version_code: number | null;
+    file_size_bytes: number;
+    file_size_label: string;
+    checksum_sha256: string | null;
+    release_notes: string | null;
+    published_at: string | null;
+    download_url: string;
+  } | null;
+};
+
+export function fetchStaffAppUpdate(installedVersionCode: number) {
+  const code = Number.isFinite(installedVersionCode) && installedVersionCode > 0 ? installedVersionCode : 0;
+  return request<StaffAppUpdateInfo>(
+    `/mobile-app/latest?kind=staff&version_code=${encodeURIComponent(String(code))}`,
+    { skipSessionInvalid: true },
+  );
+}
+
 export function login(username: string, password: string, deviceName = 'expo-dev') {
   const safeDeviceName = deviceName.trim().slice(0, 100) || 'mobile-app';
   return request<LoginResponse>('/auth/login', {
@@ -1570,6 +1596,19 @@ export function rejectItem(token: string, id: string, comment?: string) {
       comment: comment?.trim() ? comment.trim() : undefined,
     }),
     timeoutMs: APPROVAL_ACTION_TIMEOUT_MS,
+  });
+}
+
+export function registerPushToken(
+  token: string,
+  body: { token: string; platform?: string; app?: 'guard' | 'staff'; device_uuid?: string }
+) {
+  return request<null>('/push-tokens', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(body),
   });
 }
 
@@ -6128,4 +6167,115 @@ export function rejectPerformanceProgress(token: string, progressId: string, rea
       body: JSON.stringify({ reason: reason ?? null }),
     }
   );
+}
+
+export type MailMailboxItem = {
+  id: string;
+  name: string;
+  email: string;
+  unread: number;
+  problem: string | null;
+  last_checked_at: string | null;
+};
+
+export type MailFolderItem = {
+  role: string;
+  /** Only for folders the company created itself. */
+  folder_id: string | null;
+  label: string;
+  unread: number;
+};
+
+export type MailListItem = {
+  id: string;
+  mailbox_name: string;
+  people: string;
+  subject: string;
+  snippet: string;
+  received_at: string;
+  seen: boolean;
+  can_mark: boolean;
+  answered: boolean;
+  has_attachments: boolean;
+  suspicious: boolean;
+  sent_by: string | null;
+};
+
+export type MailReportType = 'spam' | 'phishing' | 'not_spam';
+
+export type MailAttachmentItem = { id: string; filename: string; mime_type: string; size_bytes: number };
+
+export type MailMessageDetail = {
+  id: string;
+  mailbox: string;
+  role: string;
+  subject: string;
+  from_name: string;
+  from_email: string | null;
+  to: string;
+  cc: string;
+  received_at: string;
+  sent_by: string | null;
+  is_partial: boolean;
+  suspicious: boolean;
+  warnings: string[];
+  can_mark: boolean;
+  report_types: MailReportType[];
+  links_off: boolean;
+  images_hidden: boolean;
+  html: string | null;
+  text: string | null;
+  attachments: MailAttachmentItem[];
+};
+
+export function getStaffMailFolders(token: string, mailboxId: string | null) {
+  const q = mailboxId ? `?mailbox=${encodeURIComponent(mailboxId)}` : '';
+  return request<{ mailboxes: MailMailboxItem[]; folders: MailFolderItem[] }>(`/mail/folders${q}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function getStaffMailMessages(
+  token: string,
+  query: { mailboxId: string | null; role: string; folderId: string | null; unreadOnly: boolean; search: string; page: number },
+) {
+  const qs = new URLSearchParams({ page: String(query.page) });
+  if (query.folderId) qs.set('folder', query.folderId);
+  else qs.set('role', query.role);
+  if (query.mailboxId) qs.set('mailbox', query.mailboxId);
+  if (query.unreadOnly) qs.set('unread', '1');
+  if (query.search) qs.set('q', query.search);
+  return request<{ items: MailListItem[]; pagination: PaginationMeta }>(`/mail/messages?${qs.toString()}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+/** Opening an email also marks it as read. */
+export function getStaffMailMessage(token: string, id: string, show: { images: boolean; links: boolean }) {
+  return request<MailMessageDetail>(
+    `/mail/messages/${encodeURIComponent(id)}?images=${show.images ? 1 : 0}&links=${show.links ? 1 : 0}`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+}
+
+export function setStaffMailSeen(token: string, id: string, seen: boolean) {
+  return request<{ seen: boolean }>(`/mail/messages/${encodeURIComponent(id)}/seen`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ seen }),
+  });
+}
+
+/** Moves the email on the mail server, which can take a while. */
+export function reportStaffMail(token: string, id: string, type: MailReportType) {
+  return request<null>(`/mail/messages/${encodeURIComponent(id)}/report`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ type }),
+    timeoutMs: 60_000,
+  });
+}
+
+export function staffMailAttachmentUrl(messageId: string, attachmentId: string): string {
+  return `${API_BASE_URL}/mail/messages/${encodeURIComponent(messageId)}/attachments/${encodeURIComponent(attachmentId)}`;
 }

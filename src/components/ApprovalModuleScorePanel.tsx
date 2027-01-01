@@ -83,10 +83,10 @@ export function ApprovalModuleScorePanel({
                 minWidth: 140,
                 flexGrow: 1,
                 padding: 12,
-                borderRadius: 14,
-                backgroundColor: selected ? colors.primaryNavy : colors.surface,
-                borderWidth: 0.5,
-                borderColor: selected ? colors.primaryNavy : colors.borderSubtle,
+                borderRadius: 16,
+                backgroundColor: selected ? colors.brandPale : colors.surface,
+                borderWidth: 1,
+                borderColor: selected ? colors.brand : colors.borderSubtle,
               }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -95,38 +95,38 @@ export function ApprovalModuleScorePanel({
                     width: 32,
                     height: 32,
                     borderRadius: 10,
-                    backgroundColor: selected ? 'rgba(255,255,255,0.15)' : palette.bg,
+                    backgroundColor: selected ? colors.surface : palette.bg,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Ionicons name={meta.icon as keyof typeof Ionicons.glyphMap} size={18} color={selected ? '#fff' : palette.fg} />
+                  <Ionicons name={meta.icon as keyof typeof Ionicons.glyphMap} size={18} color={selected ? colors.brandLink : palette.fg} />
                 </View>
                 <View
                   style={{
                     minWidth: 28,
                     height: 28,
                     borderRadius: 14,
-                    backgroundColor: selected ? colors.accentTeal : colors.statusPendingBg,
+                    backgroundColor: selected ? colors.brand : colors.statusPendingBg,
                     alignItems: 'center',
                     justifyContent: 'center',
                     paddingHorizontal: 8,
                   }}
                 >
-                  <Text style={{ ...outfit('medium', 13), color: selected ? '#fff' : colors.statusPendingText }}>{mod.count}</Text>
+                  <Text style={{ ...outfit('medium', 13), color: selected ? colors.brandOn : colors.statusPendingText }}>{mod.count}</Text>
                 </View>
               </View>
               <Text
                 style={{
                   ...outfit('medium', 12),
-                  color: selected ? '#fff' : colors.textPrimary,
+                  color: colors.textPrimary,
                   marginTop: 10,
                 }}
                 numberOfLines={2}
               >
                 {mod.type}
               </Text>
-              <Text style={{ ...outfit('regular', 10), color: selected ? 'rgba(255,255,255,0.7)' : colors.textMuted, marginTop: 4 }}>
+              <Text style={{ ...outfit('regular', 10), color: colors.textMuted, marginTop: 4 }}>
                 Tap to review
               </Text>
             </Pressable>

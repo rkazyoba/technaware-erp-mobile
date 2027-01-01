@@ -254,14 +254,14 @@ export function SiteAttendanceSessionScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
-      <View style={{ backgroundColor: colors.primaryNavy, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' }}>
+      <View style={{ backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderSubtle }}>
         <Pressable
           onPress={() => navigation.goBack()}
-          style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}
+          style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.borderSubtle, alignItems: 'center', justifyContent: 'center' }}
         >
-          <Ionicons name="arrow-back" size={18} color="#fff" />
+          <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }}>Site attendance</Text>
+        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }}>Site attendance</Text>
       </View>
 
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
@@ -289,7 +289,7 @@ export function SiteAttendanceSessionScreen() {
                     setMarks([]);
                   }}
                 >
-                  <Text style={styles.menuChipText}>{s.name}</Text>
+                  <Text style={siteId === s.id ? styles.leaveTypeChipTextActive : styles.menuChipText}>{s.name}</Text>
                 </Pressable>
               ))}
             </View>
@@ -302,7 +302,7 @@ export function SiteAttendanceSessionScreen() {
                   style={[styles.leaveTypeChip, shiftSlot === slot ? styles.leaveTypeChipActive : null]}
                   onPress={() => setShiftSlot(slot)}
                 >
-                  <Text style={styles.menuChipText}>{slot}</Text>
+                  <Text style={shiftSlot === slot ? styles.leaveTypeChipTextActive : styles.menuChipText}>{slot}</Text>
                 </Pressable>
               ))}
             </View>
@@ -377,7 +377,7 @@ export function SiteAttendanceSessionScreen() {
                     style={[styles.leaveTypeChip, m.status === 'present' ? styles.leaveTypeChipActive : null]}
                     onPress={() => updateMark(m.employee_id, { status: 'present', absence_reason: '' })}
                   >
-                    <Text style={styles.menuChipText}>Present</Text>
+                    <Text style={m.status === 'present' ? styles.leaveTypeChipTextActive : styles.menuChipText}>Present</Text>
                   </Pressable>
                   <Pressable
                     style={[styles.leaveTypeChip, m.status === 'absent' ? styles.leaveTypeChipActive : null]}
@@ -385,7 +385,7 @@ export function SiteAttendanceSessionScreen() {
                       updateMark(m.employee_id, { status: 'absent', absence_reason: m.absence_reason || 'no_show' })
                     }
                   >
-                    <Text style={styles.menuChipText}>Absent</Text>
+                    <Text style={m.status === 'absent' ? styles.leaveTypeChipTextActive : styles.menuChipText}>Absent</Text>
                   </Pressable>
                 </View>
                 {m.status === 'absent' ? (
@@ -396,7 +396,7 @@ export function SiteAttendanceSessionScreen() {
                         style={[styles.leaveTypeChip, m.absence_reason === r ? styles.leaveTypeChipActive : null]}
                         onPress={() => updateMark(m.employee_id, { absence_reason: r })}
                       >
-                        <Text style={styles.menuChipText}>{r}</Text>
+                        <Text style={m.absence_reason === r ? styles.leaveTypeChipTextActive : styles.menuChipText}>{r}</Text>
                       </Pressable>
                     ))}
                   </View>

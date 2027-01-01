@@ -34,27 +34,31 @@ export function AboutScreen() {
     <View style={{ flex: 1, backgroundColor: colors.pageBg }}>
       <View
         style={{
-          backgroundColor: colors.primaryNavy,
+          backgroundColor: colors.surface,
           paddingHorizontal: 12,
           paddingVertical: 12,
           flexDirection: 'row',
           alignItems: 'center',
+          borderBottomWidth: 1,
+          borderBottomColor: colors.borderSubtle,
         }}
       >
         <Pressable
           onPress={() => navigation.goBack()}
           style={{
-            width: 32,
-            height: 32,
-            borderRadius: 16,
-            backgroundColor: 'rgba(255,255,255,0.1)',
+            width: 36,
+            height: 36,
+            borderRadius: 12,
+            backgroundColor: colors.surfaceSoft,
+            borderWidth: 1,
+            borderColor: colors.borderSubtle,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Ionicons name="arrow-back" size={18} color="#fff" />
+          <Ionicons name="arrow-back" size={18} color={colors.textPrimary} />
         </Pressable>
-        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: '#fff' }}>About</Text>
+        <Text style={{ flex: 1, marginLeft: 10, ...outfit('medium', 16), color: colors.textPrimary }}>About</Text>
       </View>
 
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
@@ -97,6 +101,10 @@ export function AboutScreen() {
           <DetailRow label="Version" value={APP_INFO.version} />
           <DetailRow label="Build" value={APP_INFO.build} />
           {APP_INFO.apiBaseUrl ? <DetailRow label="API" value={APP_INFO.apiBaseUrl} /> : null}
+          <Text style={{ ...outfit('regular', 12), color: colors.textMuted, paddingVertical: 10, lineHeight: 18 }}>
+            When a newer APK is published, this app asks you to update. Install the new APK over the current one.
+            Uninstalling first is not required.
+          </Text>
         </View>
 
         <View

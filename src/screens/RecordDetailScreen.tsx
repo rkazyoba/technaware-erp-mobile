@@ -1,9 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, View } from 'react-native';
 import { safeOpenUrl } from '../utils/safeOpenUrl';
+import { navigateToEmailsTab } from '../navigation/navigateToEmailsTab';
 import { Text, TextInput } from '../components/AppTypography';
 import { approveItem, getApprovalDetail, rejectItem, type ApprovalDetail, type CrmQuotationDetail } from '../api';
 import {
@@ -1140,9 +1140,7 @@ export function RecordDetailScreen() {
         <TopBar
           title={moduleRoute}
           left={
-            <Pressable onPress={() => navigation.goBack()} style={{ padding: 6, marginLeft: -6 }}>
-              <Ionicons name="arrow-back" size={22} color="#fff" />
-            </Pressable>
+            <TopBarIconButton name="arrow-back" onPress={() => navigation.goBack()} />
           }
         />
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 24 }}>
@@ -1159,9 +1157,7 @@ export function RecordDetailScreen() {
         <TopBar
           title={moduleRoute}
           left={
-            <Pressable onPress={() => navigation.goBack()} style={{ padding: 6, marginLeft: -6 }}>
-              <Ionicons name="arrow-back" size={22} color="#fff" />
-            </Pressable>
+            <TopBarIconButton name="arrow-back" onPress={() => navigation.goBack()} />
           }
         />
         <View style={{ padding: 20 }}>
@@ -1185,9 +1181,7 @@ export function RecordDetailScreen() {
       <TopBar
         title={moduleRoute}
         left={
-          <Pressable onPress={() => navigation.goBack()} style={{ padding: 6, marginLeft: -6 }}>
-            <Ionicons name="arrow-back" size={22} color="#fff" />
-          </Pressable>
+          <TopBarIconButton name="arrow-back" onPress={() => navigation.goBack()} />
         }
         right={
           webDocAction ? (
@@ -1667,8 +1661,8 @@ export function RecordDetailScreen() {
                       backgroundColor: 'rgba(13, 27, 62, 0.06)',
                     }}
                   >
-                    <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>Total</Text>
-                    <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>
+                    <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>Total</Text>
+                    <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>
                       {formatQuotationMoney(
                         purchaseOrderDetail.total_incl_vat != null
                           ? purchaseOrderDetail.total_incl_vat
@@ -2261,6 +2255,17 @@ export function RecordDetailScreen() {
             <Text style={[styles.meta, { marginTop: 8 }]}>{notificationPreview.read || notificationMarkedRead ? 'Read' : 'Unread'}</Text>
             <Text style={{ ...outfit('medium', 14), color: colors.textPrimary, marginTop: 14 }}>{notificationPreview.title}</Text>
             <Text style={[styles.moduleBody, { marginTop: 10 }]}>{notificationPreview.body}</Text>
+            {(notificationPreview.module ?? '').trim() === 'Emails' ? (
+              <Pressable
+                onPress={() => {
+                  void markRead();
+                  navigateToEmailsTab(navigation, notificationPreview.target_id);
+                }}
+                style={{ marginTop: 16, paddingVertical: 12, borderRadius: 12, backgroundColor: colors.brand, alignItems: 'center' }}
+              >
+                <Text style={{ ...outfit('medium', 14), color: '#fff' }}>Open email</Text>
+              </Pressable>
+            ) : null}
             {!(notificationPreview.read || notificationMarkedRead) ? (
               <Pressable
                 onPress={() => void markRead()}
@@ -3018,7 +3023,7 @@ export function RecordDetailScreen() {
                 <Text style={styles.meta}>SDL: TZS {payslipDetail.sdl_amount.toFixed(2)}</Text>
                 <Text style={styles.meta}>WCF: TZS {payslipDetail.wcf_amount.toFixed(2)}</Text>
                 <Text style={styles.meta}>Total deductions: TZS {payslipDetail.total_deductions.toFixed(2)}</Text>
-                <Text style={[styles.meta, { marginTop: 8, ...outfit('medium', 14), color: colors.primaryNavy }]}>
+                <Text style={[styles.meta, { marginTop: 8, ...outfit('medium', 14), color: colors.emphasis }]}>
                   Net pay: TZS {payslipDetail.net_pay.toFixed(2)}
                 </Text>
               </>
@@ -3226,8 +3231,8 @@ export function RecordDetailScreen() {
                       backgroundColor: 'rgba(13, 27, 62, 0.06)',
                     }}
                   >
-                    <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>Total</Text>
-                    <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>
+                    <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>Total</Text>
+                    <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>
                       {formatQuotationMoney(crmQuotationDetail.total_amount)}
                     </Text>
                   </View>
@@ -3364,7 +3369,7 @@ export function RecordDetailScreen() {
             onPress={() => navigation.navigate('ModuleWorkspace', { moduleRoute })}
             style={{ marginTop: 12, paddingVertical: 14, borderRadius: 12, borderWidth: 0.5, borderColor: colors.primaryNavy, alignItems: 'center' }}
           >
-            <Text style={{ ...outfit('medium', 14), color: colors.primaryNavy }}>Open full workspace</Text>
+            <Text style={{ ...outfit('medium', 14), color: colors.emphasis }}>Open full workspace</Text>
           </Pressable>
         ) : null}
       </ScrollView>

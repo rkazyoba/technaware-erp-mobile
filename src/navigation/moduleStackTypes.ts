@@ -1,7 +1,7 @@
 import type { AttendanceRow, FinanceReportPreset, NotificationItem, StockReportLine } from '../api';
 import type { AccountingRecordDetailKind } from '../utils/accountingPortal';
 
-export type NotificationDetailPreview = Pick<NotificationItem, 'id' | 'title' | 'body' | 'read' | 'created_at' | 'module'>;
+export type NotificationDetailPreview = Pick<NotificationItem, 'id' | 'title' | 'body' | 'read' | 'created_at' | 'module' | 'target_id'>;
 
 export type AttendanceDetailPreview = Pick<
   AttendanceRow,
@@ -81,6 +81,7 @@ export type RecordDetailParams = {
 
 export type ModulesStackParamList = {
   ModulesHome: undefined;
+  Payslip: undefined;
   Profile: undefined;
   ModuleList: {
     moduleRoute: string;
@@ -140,6 +141,8 @@ export type ModulesStackParamList = {
   MyKpiTasks: undefined;
   KpiDetail: { kpiId: string };
   TeamKpis: undefined;
+  MailList: undefined;
+  MailMessage: { messageId: string };
   AssetAssignmentList: undefined;
   AssetAssignmentIssue: undefined;
   AssetAssignmentDetail: { assignmentId: string };

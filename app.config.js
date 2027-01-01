@@ -10,8 +10,18 @@ module.exports = ({ config }) => {
       ...config.extra,
       // Required for EAS Build / Updates — never strip when adjusting apiBaseUrl.
       ...(config.extra?.eas ? { eas: config.extra.eas } : {}),
-      // Prefer .env so the device bundle always sees the configured LAN/production API URL.
-      apiBaseUrl: envApiBaseUrl || (isDev ? fallbackDevApiBaseUrl : undefined) || undefined,
+      // Local Metro can use the LAN .env URL. Release builds stay on a hosted
+      // Technaware domain so a leftover LAN .env cannot ship in a production APK.
+      apiBaseUrl: (() => {
+        const hosted = /technawaresolutions\.co\.tz/i.test(envApiBaseUrl);
+        if (isDev) {
+          return envApiBaseUrl || fallbackDevApiBaseUrl || undefined;
+        }
+        if (hosted) {
+          return envApiBaseUrl;
+        }
+        return fallbackDevApiBaseUrl || 'https://technawaresolutions.co.tz/api/v1';
+      })(),
     },
   };
 };

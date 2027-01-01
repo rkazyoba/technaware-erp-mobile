@@ -1,25 +1,39 @@
+import { getColorMode } from './colors';
+
 export type ModuleColorFamily = 'navy' | 'teal' | 'amber' | 'blue' | 'purple' | 'coral' | 'green' | 'slate';
 
-const COL: Record<ModuleColorFamily, { bg: string; fg: string }> = {
-  navy: { bg: 'rgba(13,27,62,0.08)', fg: '#0d1b3e' },
-  teal: { bg: 'rgba(0,200,150,0.12)', fg: '#00a87a' },
-  amber: { bg: 'rgba(217,119,6,0.1)', fg: '#b45309' },
-  blue: { bg: 'rgba(29,78,216,0.1)', fg: '#1d4ed8' },
+const LIGHT_COL: Record<ModuleColorFamily, { bg: string; fg: string }> = {
+  navy: { bg: 'rgba(11,26,48,0.08)', fg: '#0B1A30' },
+  teal: { bg: 'rgba(14,165,233,0.12)', fg: '#0369A1' },
+  amber: { bg: 'rgba(249,115,22,0.12)', fg: '#C2410C' },
+  blue: { bg: 'rgba(3,105,161,0.10)', fg: '#0369A1' },
   purple: { bg: 'rgba(109,40,217,0.1)', fg: '#7c3aed' },
-  coral: { bg: 'rgba(220,38,38,0.08)', fg: '#dc2626' },
-  green: { bg: 'rgba(22,163,74,0.1)', fg: '#16a34a' },
-  slate: { bg: 'rgba(71,85,105,0.1)', fg: '#475569' },
+  coral: { bg: 'rgba(185,28,28,0.08)', fg: '#B91C1C' },
+  green: { bg: 'rgba(4,120,87,0.10)', fg: '#047857' },
+  slate: { bg: 'rgba(91,107,130,0.12)', fg: '#5B6B82' },
+};
+
+const DARK_COL: Record<ModuleColorFamily, { bg: string; fg: string }> = {
+  navy: { bg: 'rgba(148,163,184,0.16)', fg: '#E2E8F0' },
+  teal: { bg: 'rgba(56,189,248,0.16)', fg: '#7DD3FC' },
+  amber: { bg: 'rgba(249,115,22,0.18)', fg: '#FDBA74' },
+  blue: { bg: 'rgba(56,189,248,0.14)', fg: '#7DD3FC' },
+  purple: { bg: 'rgba(167,139,250,0.16)', fg: '#C4B5FD' },
+  coral: { bg: 'rgba(248,113,113,0.16)', fg: '#FCA5A5' },
+  green: { bg: 'rgba(52,211,153,0.16)', fg: '#6EE7B7' },
+  slate: { bg: 'rgba(148,163,184,0.16)', fg: '#CBD5E1' },
 };
 
 export function moduleColorStyles(family: ModuleColorFamily | string) {
-  return COL[family as ModuleColorFamily] ?? COL.navy;
+  const palette = getColorMode() === 'dark' ? DARK_COL : LIGHT_COL;
+  return palette[family as ModuleColorFamily] ?? palette.navy;
 }
 
 export type IonGlyph = string;
 
 export const MODULE_ICON: Record<string, IonGlyph> = {
   hospitality_front_desk: 'bed-outline',
-  hospitality_housekeeping: 'broom-outline',
+  hospitality_housekeeping: 'sparkles-outline',
   hospitality_overview: 'home-outline',
   hospitality_reservations: 'calendar-outline',
   hospitality_guests: 'people-outline',
